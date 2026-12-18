@@ -9,7 +9,7 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 | 1 | **Sala** | 1006 (home, apresentação 2026) × **1002** (rodapé das 5 páginas de área) |
 | 2 | **CEP** | 60170-002 (site e apresentação) × 60191-156 (OpenStreetMap) |
 | 3 | **Telefone / WhatsApp** | Fixo +55 (85) 3022-2191 na home e apresentação; WhatsApp +55 (85) 98926-1545 nas páginas de área. A página de Família e Sucessão manda o botão de WhatsApp para o **fixo** (558530222191). Qual número é o WhatsApp oficial? |
-| 4 | **E-mail** | Só `fontelesemelo@gmail.com`. Há e-mail com domínio próprio (ex.: contato@fontelesemeloadv.com.br)? |
+| 4 | **E-mail** | Resolvido: e-mail oficial é `contato@fontelesemeloadv.com.br` (confirmado em 18/12/2026). O site atual ainda mostra o Gmail. |
 | 5 | **Experiência** | Site diz "mais de 10 anos". Continua valendo? |
 
 ## Marca

@@ -1,6 +1,7 @@
 /* =========================================================
    Fonteles & Melo — design system
-   Tema único (verde). Cantos retos. Só transform/opacity animam no scroll.
+   Verde + branco, como no manual: seções escuras e claras se alternam.
+   Cantos retos. Só transform/opacity animam no scroll.
    Fotos: duotom que "revela" para a cor; molduras em passe-partout.
    ========================================================= */
 
@@ -93,6 +94,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
+
+/* ---------- Temas claros por seção ----------
+   Os componentes só usam tokens; a seção clara troca os tokens:
+   --nevoa vira a "tinta" (verde da marca), --verde vira o "papel" (texto dos botões),
+   --verde-noite é o fundo da seção, --verde-2 a superfície das molduras. */
+.tema-branco, .tema-nevoa {
+  --nevoa: #003b28;
+  --nevoa-70: rgb(0 59 40 / 0.74);
+  --nevoa-45: rgb(0 59 40 / 0.5);
+  --linha: rgb(0 59 40 / 0.16);
+  --linha-forte: rgb(0 59 40 / 0.32);
+  color-scheme: light;
+  color: var(--nevoa);
+  background: var(--verde-noite);
+  /* fundo de ponta a ponta sem recortar o que flutua na seção */
+  border-image: linear-gradient(var(--verde-noite) 0 0) fill 0 / / 0 100vmax;
+}
+.tema-branco { --verde-noite: #fafbf9; --verde: #fafbf9; --verde-2: #e4ece7; }
+.tema-nevoa  { --verde-noite: #e4ece7; --verde: #e4ece7; --verde-2: #f4f7f5; }
 
 /* ---------- Tipografia ---------- */
 
@@ -272,30 +292,30 @@ main > section {
 .hero {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: end;
-  gap: clamp(2rem, 5vw, 5rem);
+  align-content: end;
   padding-top: calc(var(--nav-h) + 3rem) !important;
-  padding-bottom: clamp(3rem, 6vw, 5rem) !important;
+  padding-bottom: clamp(3rem, 7vw, 6rem) !important;
   position: relative;
+  isolation: isolate;
 }
-.hero__text { position: relative; z-index: 1; padding-bottom: 1rem; }
-.hero .display { max-width: 11.5ch; font-size: clamp(3.4rem, 8.2vw, 9rem); }
-.hero__sub { font-size: var(--fs-lead); color: var(--nevoa-70); max-width: 38ch; margin: 2.5rem 0 0; line-height: 1.6; }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.75rem; }
-.hero__visual { position: relative; align-self: end; }
-.hero__media { height: min(68dvh, 760px); overflow: clip; position: relative; z-index: 1; }
-/* moldura deslocada atrás da foto: ganha profundidade com o ponteiro */
-.hero__frame {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  border: 1px solid var(--linha-forte);
-  translate: clamp(14px, 1.6vw, 26px) clamp(14px, 1.6vw, 26px);
+/* vídeo de fundo em toda a largura: já sai do ffmpeg no verde da marca (ver docs) */
+.hero__bg {
+  position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; translate: -50% 0;
+  overflow: clip; background: var(--verde-noite);
 }
-.hero__bars {
-  position: absolute; right: 0; bottom: 100%;
-  font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--verde);
-  pointer-events: none; margin-bottom: 0;
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+/* véu: escurece onde o texto mora e funde a base com a página */
+.hero__bg::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(6 31 22 / .82) 0%, rgb(6 31 22 / .55) 45%, rgb(6 31 22 / .15) 100%),
+    linear-gradient(180deg, rgb(6 31 22 / .55) 0%, transparent 22%, transparent 55%, var(--verde-noite) 100%);
 }
+.hero .display .nw { white-space: nowrap; } /* quebra: 2 linhas no desktop, 3 equilibradas no celular */
+.hero__text { position: relative; padding-bottom: 1rem; }
+.hero .display { font-size: clamp(3rem, 7.4vw, 8.5rem); line-height: 0.98; padding-bottom: .06em; }
+.hero__sub { font-size: var(--fs-lead); color: var(--nevoa-70); max-width: 42ch; margin: 2.25rem 0 0; line-height: 1.6; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
 
 /* ---------- Fotos: duotom que revela a cor ---------- */
 /* as duas versões são pré-tratadas (scripts/tratar-fotos.py); a troca é só opacidade */
@@ -304,10 +324,6 @@ main > section {
 .media > .media__duo, .media > .media__cor,
 .media__inner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media__cor { will-change: opacity; }
-.hero .media::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 60%, rgb(6 31 22 / .5));
-}
 
 /* ---------- Molduras (passe-partout) ---------- */
 .frame {
@@ -326,9 +342,13 @@ main > section {
 .frame--offset::before { inset: 0; translate: 18px 18px; z-index: -1; border-color: var(--linha-forte); }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; align-items: start; gap: 2.5rem; }
-  .hero__media { height: 52dvh; }
-  .hero__bars { display: none; }
+  .hero .display { font-size: clamp(2.4rem, 11.6vw, 5rem); }
+  /* no retrato só cabe ~26% da largura: o Lucas fica entre 35% e 55% do quadro */
+  .hero__video { object-position: 46% 50%; }
+  /* rosto livre em cima, véu só onde o texto mora */
+  .hero__bg::after {
+    background: linear-gradient(180deg, rgb(6 31 22 / .35) 0%, rgb(6 31 22 / .05) 14%, rgb(6 31 22 / .05) 36%, rgb(6 31 22 / .8) 58%, var(--verde-noite) 100%);
+  }
 }
 
 /* ---------- 2. Manifesto ---------- */

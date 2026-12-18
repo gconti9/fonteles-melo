@@ -198,25 +198,27 @@ if (finePointer && !reduce) {
   });
 }
 
-/* ---------- Hero: foto e moldura em planos diferentes ---------- */
-
-if (finePointer && !reduce) {
-  const hero = document.querySelector('.hero');
-  const layers = [
-    [document.querySelector('[data-hero-media]'), 14],
-    [document.querySelector('[data-hero-frame]'), -22],
-    [document.querySelector('.hero__bars'), -30],
-  ].map(([el, depth]) => ({
-    x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }),
-    y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }),
-    depth,
-  }));
-  hero.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / window.innerWidth - 0.5;
-    const ny = e.clientY / window.innerHeight - 0.5;
-    layers.forEach((l) => { l.x(nx * l.depth); l.y(ny * l.depth); });
-  });
-  hero.addEventListener('pointerleave', () => layers.forEach((l) => { l.x(0); l.y(0); }));
+/* ---------- Hero: vídeo de fundo ---------- */
+// toca só com a hero visível; com movimento reduzido fica no quadro do poster
+{
+  const video = document.querySelector('[data-hero-video]');
+  if (video) {
+    if (reduce) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    } else {
+      const play = () => video.play().catch(() => {});
+      ScrollTrigger.create({
+        trigger: '.hero', start: 'top bottom', end: 'bottom top',
+        onToggle: (self) => (self.isActive ? play() : video.pause()),
+      });
+      // afasta devagar enquanto a página sobe: o fundo fica atrás do texto
+      gsap.to('[data-hero-bg] .hero__video', {
+        yPercent: 12, scale: 1.06, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+    }
+  }
 }
 
 /* ---------- Formulário de diagnóstico → WhatsApp ---------- */
@@ -430,12 +432,8 @@ function initMotion() {
 function intro(lineSplits) {
   const hero = document.querySelector('.hero');
   const heroTitle = hero.querySelector('[data-lines]');
-  const heroCover = hero.querySelectorAll('.reveal-cover i');
-  const heroImg = hero.querySelector('.hero__media .media__inner');
-  const heroCor = hero.querySelector('.media__cor');
-  const heroFrame = hero.querySelector('[data-hero-frame]');
+  const heroBg = hero.querySelector('[data-hero-bg]');
   const heroFades = hero.querySelectorAll('[data-fade]');
-  const heroBars = hero.querySelectorAll('.hero__bars i');
 
   const tl = gsap.timeline({ defaults: { ease: EASE } });
 
@@ -454,10 +452,6 @@ function intro(lineSplits) {
   }
 
   tl.add(() => { lineSplits.get(heroTitle)?.play(); window.__fmHeroDone?.(); }, html.classList.contains('intro-on') ? '-=0.55' : 0.1)
-    .to(heroCover, { scaleY: 0, duration: 1.3, stagger: 0.14, ease: 'expo.inOut' }, '<')
-    .from(heroImg, { scale: 1.25, duration: 2.2, ease: EASE }, '<')
-    .from(heroFrame, { opacity: 0, x: -24, y: -24, duration: 1.6 }, '<0.5')
-    .to(heroCor, { opacity: 1, duration: 2.4, ease: 'power2.inOut' }, '<0.4')
-    .from(heroBars, { scaleY: 0, duration: 1.2, stagger: 0.1 }, '<0.3')
+    .from(heroBg, { opacity: 0, scale: 1.08, duration: 2.4, ease: 'power2.out' }, '<')
     .to(heroFades, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, '<0.2');
 }

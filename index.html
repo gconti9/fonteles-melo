@@ -12,7 +12,7 @@
   <meta property="og:description" content="Todo problema é uma oportunidade. Advocacia cível e empresarial em Fortaleza." />
   <meta property="og:image" content="/img/hero-predio.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="/img/hero-predio-900-duo.webp" imagesrcset="/img/hero-predio-900-duo.webp 900w, /img/hero-predio-duo.webp 1600w" imagesizes="(min-width: 900px) 45vw, 100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="/video/hero-poster.webp" fetchpriority="high" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,7 +20,7 @@
     "name": "Fonteles & Melo Advogados Associados",
     "url": "https://fontelesemeloadv.com.br/",
     "telephone": "+55-85-3022-2191",
-    "email": "fontelesemelo@gmail.com",
+    "email": "contato@fontelesemeloadv.com.br",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Av. Desembargador Moreira, 1300, BS Design Corporate Towers, Torre Sul, Sala 1006",
@@ -79,30 +79,24 @@
 
     <!-- 1. HERO -->
     <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true" data-hero-bg>
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/video/hero-poster.webp" disablepictureinpicture data-hero-video>
+          <source src="/video/hero.webm" type='video/webm; codecs="av01.0.04M.08"' />
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
       <div class="hero__text">
-        <h1 class="display" data-lines>Todo problema é uma <em>oportunidade.</em></h1>
+        <h1 class="display" data-lines><span class="nw">Todo problema</span> <span class="nw">é uma</span> <em>oportunidade.</em></h1>
         <p class="hero__sub" data-fade>Advocacia cível e empresarial em Fortaleza, com atenção de sócio do primeiro contato à solução do caso.</p>
         <div class="hero__ctas" data-fade>
           <a class="btn btn--primary" href="#diagnostico" data-magnetic><span>Agendar diagnóstico</span></a>
           <a class="btn btn--ghost" href="#atuacao"><span>Ver atuações</span></a>
         </div>
       </div>
-      <div class="hero__visual" data-hero-visual>
-        <div class="hero__bars bars" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="hero__frame" aria-hidden="true" data-hero-frame></span>
-        <figure class="hero__media" data-reveal-media data-hero-media>
-          <div class="media" data-develop="intro">
-            <div class="media__inner" data-parallax="-8">
-              <img class="media__duo" src="/img/hero-predio-900-duo.webp" srcset="/img/hero-predio-900-duo.webp 900w, /img/hero-predio-duo.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1066" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
-              <img class="media__cor" src="/img/hero-predio-900.webp" srcset="/img/hero-predio-900.webp 900w, /img/hero-predio.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="1066" alt="Edifício BS Design Corporate Towers, onde fica o escritório, em Fortaleza, ao anoitecer" decoding="async" />
-            </div>
-          </div>
-        </figure>
-      </div>
     </section>
 
     <!-- 2. MANIFESTO -->
-    <section class="manifesto" id="manifesto">
+    <section class="manifesto tema-branco" id="manifesto">
       <h2 class="sr-only">Quem somos</h2>
       <p class="manifesto__text" data-words>
         Nascemos do encontro de dois advogados convictos de que a advocacia no Ceará podia ser <em>mais moderna</em> e <em>mais próxima</em> de quem ela representa. Unimos pragmatismo e ética para mitigar riscos, assegurar direitos e devolver tranquilidade.
@@ -124,7 +118,7 @@
     </section>
 
     <!-- 3. ATUAÇÕES -->
-    <section class="areas" id="atuacao">
+    <section class="areas tema-branco" id="atuacao">
       <header class="section-head">
         <h2 class="title" data-lines>Sete frentes, <em>um mesmo cuidado.</em></h2>
         <p class="lead" data-fade>Soluções jurídicas para pessoas e empresas, no consultivo e no contencioso.</p>
@@ -178,7 +172,7 @@
     </section>
 
     <!-- 4. PROJETOS E CLIENTES -->
-    <section class="projects" id="projetos">
+    <section class="projects tema-nevoa" id="projetos">
       <article class="project">
         <figure class="project__media frame frame--offset" data-reveal-media>
           <img src="/img/blog-lgpd.webp" width="900" height="462" alt="Marca do projeto LGPD Explica" loading="lazy" decoding="async" />
@@ -248,14 +242,84 @@
       <div class="process__progress" aria-hidden="true"><i data-process-progress></i></div>
     </section>
 
-    <!-- 6. DIAGNÓSTICO -->
+    <!-- 6. SÓCIOS -->
+    <section class="partners tema-branco" id="socios">
+      <h2 class="title" data-lines>Quem cuida <em>do seu caso.</em></h2>
+      <div class="partners__grid">
+        <article class="partner">
+          <figure class="frame partner__frame" data-reveal-media>
+            <div class="media partner__media" data-develop>
+              <div class="media__inner" data-parallax="-6">
+                <img class="media__duo" src="/img/socio-lucas-duo.webp" width="600" height="596" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                <img class="media__cor" src="/img/socio-lucas.webp" width="600" height="596" alt="Retrato de Lucas Melo, sócio" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </figure>
+          <h3>Lucas Melo</h3>
+          <p class="partner__role">Sócio · Cível, Empresarial e Proteção de Dados</p>
+          <p class="partner__bio">Conduz as frentes cível e empresarial do escritório e é especialista em privacidade e proteção de dados. Idealizou o LGPD Explica, projeto que aproxima a lei da rotina de pessoas e empresas.</p>
+          <a class="link" href="https://www.linkedin.com/in/o-lucasmelo" target="_blank" rel="noopener">LinkedIn <span data-icon="arrow-up-right"></span></a>
+        </article>
+        <article class="partner partner--offset">
+          <figure class="frame partner__frame" data-reveal-media>
+            <div class="media partner__media" data-develop>
+              <div class="media__inner" data-parallax="-6">
+                <img class="media__duo" src="/img/socio-diego-duo.webp" width="713" height="714" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                <img class="media__cor" src="/img/socio-diego.webp" width="713" height="714" alt="Retrato de Diego Fonteles, sócio" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </figure>
+          <h3>Diego Fonteles</h3>
+          <p class="partner__role">Sócio · Trabalhista e Direito Público</p>
+          <p class="partner__bio">Responde pelas frentes trabalhista e de direito público. Acompanha empresas e pessoas nas relações de trabalho e diante do poder público, da prevenção ao contencioso.</p>
+          <a class="link" href="https://www.linkedin.com/in/diegofonteles" target="_blank" rel="noopener">LinkedIn <span data-icon="arrow-up-right"></span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. CONTEÚDO -->
+    <section class="blog tema-nevoa" id="conteudo">
+      <header class="section-head">
+        <h2 class="title" data-lines>Direito, <em>sem rodeios.</em></h2>
+      </header>
+      <div class="blog__grid">
+        <a class="post post--lead" href="https://fontelesemeloadv.com.br/holding-e-offshore-no-planejamento-sucessorio-como-proteger-o-patrimonio-e-evitar-conflitos-familiares/">
+          <figure class="frame" data-reveal-media><div class="media"><img src="/img/blog-holding.webp" width="900" height="600" alt="Mesa com documentos de planejamento sucessório" loading="lazy" decoding="async" /></div></figure>
+          <p class="post__meta">Família e Sucessões</p>
+          <h3>Holding e offshore no planejamento sucessório</h3>
+          <p class="post__excerpt">Como proteger o patrimônio e evitar conflitos entre herdeiros.</p>
+        </a>
+        <a class="post" href="https://fontelesemeloadv.com.br/lgpd-explica-educacao-privacidade-e-protecao-de-dados-pessoais-no-brasil/">
+          <figure data-reveal-media><img src="/img/area-lgpd.webp" width="800" height="419" alt="Ilustração sobre a Lei Geral de Proteção de Dados" loading="lazy" decoding="async" /></figure>
+          <p class="post__meta">Proteção de Dados</p>
+          <h3>LGPD Explica: educação e proteção de dados no Brasil</h3>
+        </a>
+        <a class="post" href="https://fontelesemeloadv.com.br/meios-e-procedimentos-de-cobrancas-a-condominos-inadimplentes/">
+          <figure data-reveal-media><img src="/img/blog-condominio.webp" width="725" height="375" alt="Pessoas analisando planilha de cobrança" loading="lazy" decoding="async" /></figure>
+          <p class="post__meta">Execução de Dívidas</p>
+          <h3>Cobrança de condôminos inadimplentes: o que diz o STJ</h3>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. ENCERRAMENTO -->
+    <section class="closing" id="contato">
+      <div class="closing__bg" aria-hidden="true" data-closing-bg>
+        <img src="/img/orla-900.webp" srcset="/img/orla-900.webp 900w, /img/orla.webp 1581w" sizes="100vw" width="1581" height="841" alt="" loading="lazy" decoding="async" data-parallax="9" />
+      </div>
+      <div class="closing__inner">
+        <h2 class="display display--closing" data-lines>Confiança, transparência <em>e resultados.</em></h2>
+        <a class="btn btn--primary" href="#diagnostico" data-magnetic><span>Agendar diagnóstico</span></a>
+      </div>
+    </section>
+    <!-- 9. DIAGNÓSTICO (formulário no fim da página) -->
     <section class="diag" id="diagnostico">
       <div class="diag__text">
         <h2 class="sr-only">Agendar diagnóstico</h2>
         <p class="diag__intro" data-fade>Conte o que está acontecendo. Retornamos para marcar uma conversa com um dos sócios.</p>
         <ul class="diag__contacts" data-fade>
           <li><span data-icon="phone"></span><a href="tel:+558530222191">+55 (85) 3022-2191</a></li>
-          <li><span data-icon="envelope-simple"></span><a href="mailto:fontelesemelo@gmail.com">fontelesemelo@gmail.com</a></li>
+          <li><span data-icon="envelope-simple"></span><a href="mailto:contato@fontelesemeloadv.com.br">contato@fontelesemeloadv.com.br</a></li>
         </ul>
       </div>
 
@@ -292,76 +356,6 @@
       </form>
     </section>
 
-    <!-- 7. SÓCIOS -->
-    <section class="partners" id="socios">
-      <h2 class="title" data-lines>Quem cuida <em>do seu caso.</em></h2>
-      <div class="partners__grid">
-        <article class="partner">
-          <figure class="frame partner__frame" data-reveal-media>
-            <div class="media partner__media" data-develop>
-              <div class="media__inner" data-parallax="-6">
-                <img class="media__duo" src="/img/socio-lucas-duo.webp" width="600" height="596" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                <img class="media__cor" src="/img/socio-lucas.webp" width="600" height="596" alt="Retrato de Lucas Melo, sócio" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </figure>
-          <h3>Lucas Melo</h3>
-          <p class="partner__role">Sócio · Cível, Empresarial e Proteção de Dados</p>
-          <p class="partner__bio">Conduz as frentes cível e empresarial do escritório e é especialista em privacidade e proteção de dados. Idealizou o LGPD Explica, projeto que aproxima a lei da rotina de pessoas e empresas.</p>
-          <a class="link" href="https://www.linkedin.com/in/o-lucasmelo" target="_blank" rel="noopener">LinkedIn <span data-icon="arrow-up-right"></span></a>
-        </article>
-        <article class="partner partner--offset">
-          <figure class="frame partner__frame" data-reveal-media>
-            <div class="media partner__media" data-develop>
-              <div class="media__inner" data-parallax="-6">
-                <img class="media__duo" src="/img/socio-diego-duo.webp" width="713" height="714" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                <img class="media__cor" src="/img/socio-diego.webp" width="713" height="714" alt="Retrato de Diego Fonteles, sócio" loading="lazy" decoding="async" />
-              </div>
-            </div>
-          </figure>
-          <h3>Diego Fonteles</h3>
-          <p class="partner__role">Sócio · Trabalhista e Direito Público</p>
-          <p class="partner__bio">Responde pelas frentes trabalhista e de direito público. Acompanha empresas e pessoas nas relações de trabalho e diante do poder público, da prevenção ao contencioso.</p>
-          <a class="link" href="https://www.linkedin.com/in/diegofonteles" target="_blank" rel="noopener">LinkedIn <span data-icon="arrow-up-right"></span></a>
-        </article>
-      </div>
-    </section>
-
-    <!-- 8. CONTEÚDO -->
-    <section class="blog" id="conteudo">
-      <header class="section-head">
-        <h2 class="title" data-lines>Direito, <em>sem rodeios.</em></h2>
-      </header>
-      <div class="blog__grid">
-        <a class="post post--lead" href="https://fontelesemeloadv.com.br/holding-e-offshore-no-planejamento-sucessorio-como-proteger-o-patrimonio-e-evitar-conflitos-familiares/">
-          <figure class="frame" data-reveal-media><div class="media"><img src="/img/blog-holding.webp" width="900" height="600" alt="Mesa com documentos de planejamento sucessório" loading="lazy" decoding="async" /></div></figure>
-          <p class="post__meta">Família e Sucessões</p>
-          <h3>Holding e offshore no planejamento sucessório</h3>
-          <p class="post__excerpt">Como proteger o patrimônio e evitar conflitos entre herdeiros.</p>
-        </a>
-        <a class="post" href="https://fontelesemeloadv.com.br/lgpd-explica-educacao-privacidade-e-protecao-de-dados-pessoais-no-brasil/">
-          <figure data-reveal-media><img src="/img/area-lgpd.webp" width="800" height="419" alt="Ilustração sobre a Lei Geral de Proteção de Dados" loading="lazy" decoding="async" /></figure>
-          <p class="post__meta">Proteção de Dados</p>
-          <h3>LGPD Explica: educação e proteção de dados no Brasil</h3>
-        </a>
-        <a class="post" href="https://fontelesemeloadv.com.br/meios-e-procedimentos-de-cobrancas-a-condominos-inadimplentes/">
-          <figure data-reveal-media><img src="/img/blog-condominio.webp" width="725" height="375" alt="Pessoas analisando planilha de cobrança" loading="lazy" decoding="async" /></figure>
-          <p class="post__meta">Execução de Dívidas</p>
-          <h3>Cobrança de condôminos inadimplentes: o que diz o STJ</h3>
-        </a>
-      </div>
-    </section>
-
-    <!-- 9. ENCERRAMENTO -->
-    <section class="closing" id="contato">
-      <div class="closing__bg" aria-hidden="true" data-closing-bg>
-        <img src="/img/orla-900.webp" srcset="/img/orla-900.webp 900w, /img/orla.webp 1581w" sizes="100vw" width="1581" height="841" alt="" loading="lazy" decoding="async" data-parallax="9" />
-      </div>
-      <div class="closing__inner">
-        <h2 class="display display--closing" data-lines>Confiança, transparência <em>e resultados.</em></h2>
-        <a class="btn btn--primary" href="#diagnostico" data-magnetic><span>Agendar diagnóstico</span></a>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -379,7 +373,7 @@
     <div class="footer__col">
       <p class="footer__title">Contato</p>
       <a href="tel:+558530222191">+55 (85) 3022-2191</a>
-      <a href="mailto:fontelesemelo@gmail.com">fontelesemelo@gmail.com</a>
+      <a href="mailto:contato@fontelesemeloadv.com.br">contato@fontelesemeloadv.com.br</a>
       <div class="footer__social">
         <a href="https://www.instagram.com/fontelesemelo/" target="_blank" rel="noopener" aria-label="Instagram" data-icon="instagram-logo"></a>
         <a href="https://www.linkedin.com/company/fontelesemelo/" target="_blank" rel="noopener" aria-label="LinkedIn" data-icon="linkedin-logo"></a>

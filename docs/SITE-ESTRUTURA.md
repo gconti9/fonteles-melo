@@ -14,24 +14,36 @@
 
 | # | Seção | Âncora | Layout | Conteúdo-base |
 |---|---|---|---|---|
-| 1 | **Hero** | `#inicio` | split assimétrico: título gigante à esquerda, foto do prédio em duotom verde à direita | "Todo problema é uma oportunidade." (missão da apresentação 2026) |
+| 1 | **Hero** | `#inicio` | vídeo de fundo em tela cheia (Lucas no podcast) no verde da marca, sob véu escuro; título em 2 linhas | "Todo problema é uma oportunidade." (missão da apresentação 2026) |
 | 2 | **Manifesto** | `#manifesto` | texto-manifesto centralizado em serifa grande que "acende" palavra por palavra no scroll + 3 valores | apresentação 2026: origem, propósito, valores |
 | 3 | **Atuações** | `#atuacao` | índice editorial: 7 linhas grandes; no desktop, a foto da área segue o cursor; no mobile, acordeão | 7 áreas da apresentação 2026 |
 | 4 | **Projetos e clientes** | `#projetos` | destaque do projeto LGPD Explica + faixa contínua (marquee) com os setores atendidos | apresentação 2026 + notícia LGPD Explica |
 | 5 | **Processo de atendimento** | `#processo` | rolagem horizontal fixada (desktop) com 5 etapas; vertical no mobile | escrito para o site, a validar com o Lucas |
-| 6 | **Diagnóstico** | `#diagnostico` | faixa em verde da marca de ponta a ponta (única troca de tom da página): chamada + formulário que abre o WhatsApp com a mensagem pronta | dados de contato |
-| 7 | **Sócios** | `#socios` | dois retratos emoldurados (passe-partout) em alturas desencontradas, com parallax e revelação de cor | sócios do site atual |
-| 8 | **Conteúdo (blog)** | `#conteudo` | 1 destaque grande + 2 menores | 3 artigos próprios do site atual |
-| 9 | **Encerramento + rodapé** | `#contato` | frase de compromisso em tela cheia sobre a orla, CTA, rodapé com endereço e mapa | "Confiança, transparência e resultados." |
+| 6 | **Sócios** | `#socios` | dois retratos emoldurados (passe-partout) em alturas desencontradas, com parallax e revelação de cor | sócios do site atual |
+| 7 | **Conteúdo (blog)** | `#conteudo` | 1 destaque grande + 2 menores | 3 artigos próprios do site atual |
+| 8 | **Encerramento + rodapé** | `#contato` | frase de compromisso em tela cheia sobre a orla, CTA, rodapé com endereço e mapa | "Confiança, transparência e resultados." |
+| 9 | **Diagnóstico** | `#diagnostico` | faixa em verde da marca de ponta a ponta (única troca de tom da página): chamada + formulário que abre o WhatsApp com a mensagem pronta | dados de contato |
 
-Uma única chamada principal no site inteiro: **"Agendar diagnóstico"** (menu, hero, formulário, encerramento).
+Uma única chamada principal no site inteiro: **"Agendar diagnóstico"** (menu, hero, encerramento e o formulário, que fecha a página).
 
 ## Design system
 
 ### Cor
-Tema único escuro, todo em verde (a marca não tem outra cor). Sem trocar para seções brancas no meio da página.
+Verde + branco, como no manual. A página alterna seções escuras (impacto) e claras (leitura):
 
-| Token | Valor | Uso |
+| Seção | Tema |
+|---|---|
+| Hero (vídeo) | escuro |
+| Manifesto, Atuações | branco `#FAFBF9` |
+| Projetos | verde-claro `#E4ECE7` |
+| Processo | escuro / verde da marca |
+| Sócios | branco |
+| Conteúdo | verde-claro |
+| Encerramento, Formulário, Rodapé | escuro / verde da marca |
+
+Como funciona: os componentes só usam tokens. A classe `tema-branco` ou `tema-nevoa` na `<section>` troca os tokens (a "tinta" `--nevoa` vira o verde `#003B28`, o "papel" `--verde` vira o claro), então textos, linhas, botões, molduras e cortinas se ajustam sozinhos. O fundo vai de ponta a ponta com `border-image`, sem recortar a foto que segue o cursor. O menu continua escuro em toda a página.
+
+| Token (tema escuro) | Valor | Uso |
 |---|---|---|
 | `--verde-noite` | `#061F16` | fundo base |
 | `--verde` | `#003B28` | cor oficial: blocos, faixas, barras |
@@ -40,7 +52,7 @@ Tema único escuro, todo em verde (a marca não tem outra cor). Sem trocar para 
 | `--nevoa-70` | `rgb(228 236 231 / .7)` | texto secundário |
 | `--linha` | `rgb(228 236 231 / .14)` | divisórias |
 
-Contraste: `#E4ECE7` sobre `#061F16` ≈ 14:1 (AAA).
+Contraste: `#E4ECE7` sobre `#061F16` ≈ 14:1; `#003B28` sobre `#FAFBF9` ≈ 12:1; texto secundário nos temas claros ≥ 4,5:1.
 
 ### Tipografia
 - **Display:** Cormorant Garamond 500 (substitui a Albra até haver licença de webfont; troca em `--font-display`). Ênfase em *itálico da mesma família*.
@@ -61,6 +73,14 @@ Contraste: `#E4ECE7` sobre `#061F16` ≈ 14:1 (AAA).
 - **Moldura deslocada**: um contorno fino atrás da foto, deslocado alguns pixels (hero e LGPD Explica). No hero ele se move em outro plano com o mouse.
 - **Grão de filme**: camada fixa de ruído a 7% sobre a página inteira (não repinta na rolagem; some com movimento reduzido).
 - Imagens de banco (áreas e blog) ficam só no duotom: elas não "revelam" porque não são fotos próprias.
+
+### Vídeo do hero
+- Fonte: gravação do podcast (1280×720, 15 s), sem áudio.
+- Tratamento no próprio arquivo (ffmpeg): preto e branco mapeado para o verde da marca, com os claros limitados, para o vídeo ficar atrás do texto.
+  `hue=s=0,curves=r='0/0.02 0.5/0.06 1/0.60':g='0/0.10 0.5/0.27 1/0.70':b='0/0.07 0.5/0.19 1/0.64'`
+- Formatos: `public/video/hero.webm` (AV1, ~250 KB) para navegadores atuais e `hero.mp4` (H.264, ~600 KB) como alternativa; `hero-poster.webp` aparece antes de carregar e com movimento reduzido.
+- Comandos: AV1 `-c:v libsvtav1 -crf 42 -preset 5 -g 96`; H.264 `-c:v libx264 -crf 27 -preset slow -tune film -movflags +faststart`; ambos `-an`.
+- O vídeo só toca com a hero na tela e para com `prefers-reduced-motion`.
 
 ### Movimento (otimizado para 60 Hz)
 - Só `transform` e `opacity` são animados. Nada de `top/left/width/height`, filtros ou sombras animadas.

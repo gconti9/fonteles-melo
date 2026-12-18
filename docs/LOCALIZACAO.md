@@ -51,7 +51,7 @@ Links diretos:
   "name": "Fonteles & Melo Advogados Associados",
   "url": "https://fontelesemeloadv.com.br/",
   "telephone": "+55-85-3022-2191",
-  "email": "fontelesemelo@gmail.com",
+  "email": "contato@fontelesemeloadv.com.br",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Av. Desembargador Moreira, 1300 – BS Design Corporate Towers, Torre Sul, Sala 1006",
