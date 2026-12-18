@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="48" height="164" viewBox="0 0 48 164">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-580,211)" d="M580 47H628V211H580Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-580,211)" d="M0 0H694V353H0Z"/>
+</clipPath>
+<clipPath id="clip_3">
+<path transform="matrix(1,0,0,-1,-580,211)" d="M0 353H694V0H0Z"/>
+</clipPath>
+</defs>
+<g clip-path="url(#clip_1)">
+<g clip-path="url(#clip_2)">
+<g inkscape:groupmode="layer" inkscape:label="Camada 1">
+<path transform="matrix(1,0,0,-1,-580,211)" d="M0 0H287.221V353H0Z" fill="#0f3d2f"/>
+<path transform="matrix(1,0,0,-1,-580,211)" d="M612.321 205.644H624.56399V50.360994H612.321Z" fill="#0f3d2f"/>
+<path transform="matrix(1,0,0,-1,-580,211)" d="M596.739 205.644H605.196V50.360994H596.739Z" fill="#0f3d2f"/>
+<path transform="matrix(1,0,0,-1,-580,211)" d="M585.136 205.644H588.949V50.360994H585.136Z" fill="#0f3d2f"/>
+<g clip-path="url(#clip_3)">
+</g>
+</g>
+</g>
+</g>
+</svg>

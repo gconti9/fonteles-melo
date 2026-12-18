@@ -1,0 +1,49 @@
+{
+  "_fonte": "Extraído de fontelesemeloadv.com.br e da Apresentação Institucional 2026 em 2026-12-18. Campos marcados em 'a_confirmar' divergem entre fontes.",
+  "nome": "Fonteles & Melo Advogados Associados",
+  "nome_curto": "Fonteles & Melo",
+  "registro_oab": "OAB/CE 03632",
+  "site": "https://fontelesemeloadv.com.br/",
+  "email": "fontelesemelo@gmail.com",
+  "telefone_fixo": "+55 (85) 3022-2191",
+  "whatsapp": "+55 (85) 98926-1545",
+  "endereco": {
+    "predio": "BS Design Corporate Towers",
+    "torre": "Sul",
+    "andar": "10º",
+    "sala": "1006",
+    "logradouro": "Avenida Desembargador Moreira",
+    "numero": "1300",
+    "bairro": "Aldeota",
+    "cidade": "Fortaleza",
+    "uf": "CE",
+    "cep": "60170-002",
+    "pais": "BR"
+  },
+  "geo": { "lat": -3.7375352, "lng": -38.4993738, "fonte": "OpenStreetMap/Nominatim" },
+  "redes": {
+    "instagram": "https://www.instagram.com/fontelesemelo/",
+    "linkedin": "https://www.linkedin.com/company/fontelesemelo/"
+  },
+  "socios": [
+    {
+      "nome": "Lucas Melo",
+      "cargo": "Sócio",
+      "areas": ["Cível", "Empresarial"],
+      "linkedin": "https://www.linkedin.com/in/o-lucasmelo",
+      "foto": "assets/site-atual/socios/lucas-melo.png"
+    },
+    {
+      "nome": "Diego Fonteles",
+      "cargo": "Sócio",
+      "areas": ["Trabalhista", "Direito Público"],
+      "linkedin": "https://www.linkedin.com/in/diegofonteles",
+      "foto": "assets/site-atual/socios/diego-fonteles.png"
+    }
+  ],
+  "a_confirmar": {
+    "sala": ["1006 (home, apresentação 2026)", "1002 (páginas de área)"],
+    "cep": ["60170-002 (site, apresentação)", "60191-156 (OpenStreetMap)"],
+    "whatsapp": ["5585989261545 (maioria dos botões)", "558530222191 (botões da página Família e Sucessão — é o fixo)"]
+  }
+}
