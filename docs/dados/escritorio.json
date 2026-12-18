@@ -29,7 +29,8 @@
     {
       "nome": "Lucas Melo",
       "cargo": "Sócio",
-      "areas": ["Cível", "Empresarial"],
+      "areas": ["Cível", "Empresarial", "Proteção de dados"],
+      "bio": "Conduz as frentes cível e empresarial do escritório e é especialista em privacidade e proteção de dados. Idealizou o LGPD Explica, projeto que aproxima a lei da rotina de pessoas e empresas.",
       "linkedin": "https://www.linkedin.com/in/o-lucasmelo",
       "foto": "assets/site-atual/socios/lucas-melo.png"
     },
@@ -37,6 +38,7 @@
       "nome": "Diego Fonteles",
       "cargo": "Sócio",
       "areas": ["Trabalhista", "Direito Público"],
+      "bio": "Responde pelas frentes trabalhista e de direito público. Acompanha empresas e pessoas nas relações de trabalho e diante do poder público, da prevenção ao contencioso.",
       "linkedin": "https://www.linkedin.com/in/diegofonteles",
       "foto": "assets/site-atual/socios/diego-fonteles.png"
     }

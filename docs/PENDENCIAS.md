@@ -39,3 +39,9 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 
 20. Site atual: WordPress + Elementor em servidor com ModSecurity. Onde vai ficar o novo (Lovable, conforme o repositório)? Quem controla o domínio/DNS?
 21. Links quebrados no atual: ícone de e-mail dos sócios (`http://fontelesemelo@gmail.com/`), política de cookies.
+
+## Bios dos sócios (escritas para o site, a validar)
+
+22. Os perfis do LinkedIn exigem login e não puderam ser lidos. As bios usam só o que é público e confirmado: áreas do site atual e o Lucas como idealizador do LGPD Explica. Pedir aos dois o texto do "Sobre" e a formação (graduação, pós, certificações) para completar.
+23. Em buscas aparecem "Lucas Melo, DPO do Grupo Jangadeiro" (OAB-CE, 2023) e "Lucas Melo da Cunha, OAB-CE 41.994" na comissão de proteção de dados da OAB-CE (2022). Confirmar se é o mesmo Lucas antes de citar no site; são ótimas credenciais.
+24. Diego: confirmar áreas e uma credencial ou trajetória para dar peso à bio.

@@ -483,7 +483,13 @@ main > section.process { max-width: none; padding-inline: 0; overflow: clip; }
 .diag { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
 /* faixa em verde da marca de ponta a ponta: muda o tom no meio da página */
 main > section.diag { background: var(--verde); box-shadow: 0 0 0 100vmax var(--verde); clip-path: inset(0 -100vmax); }
-.diag__contacts { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 1rem; }
+.diag__intro {
+  margin: 0; max-width: 24ch;
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(1.9rem, 2.8vw, 2.6rem); line-height: 1.18; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.diag__contacts { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; }
 .diag__contacts li { display: flex; align-items: center; gap: .85rem; color: var(--nevoa-70); }
 .diag__contacts a:hover { color: var(--nevoa); }
 
@@ -523,7 +529,8 @@ main > section.diag { background: var(--verde); box-shadow: 0 0 0 100vmax var(--
 .partner__media img { object-position: 50% 25%; transition: scale 1.2s var(--ease-out); }
 @media (hover: hover) { .partner:hover .partner__media img { scale: 1.04; } }
 .partner h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1; margin: 0 0 .5rem; }
-.partner p { margin: 0 0 1.5rem; color: var(--nevoa-70); }
+.partner__role { margin: 0 0 1.25rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--nevoa-70); }
+.partner__bio { margin: 0 0 1.75rem; max-width: 40ch; line-height: 1.7; color: var(--nevoa); text-wrap: pretty; }
 
 @media (max-width: 768px) {
   .partner, .partner--offset { grid-column: 1 / -1; margin-top: 0; }
