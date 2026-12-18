@@ -41,8 +41,12 @@ document.querySelectorAll('[data-icon]').forEach((el) => {
   el.querySelector('svg')?.setAttribute('aria-hidden', 'true');
 });
 const logos = { horizontal: logoHorizontal, monograma: logoMonograma };
-document.querySelectorAll('[data-logo]').forEach((el) => {
-  el.innerHTML = logos[el.dataset.logo];
+document.querySelectorAll('[data-logo]').forEach((el, i) => {
+  // Os SVGs exportados repetem ids (clip_1, clip_2...): prefixa por instância
+  // para um logo não usar o recorte do outro.
+  el.innerHTML = logos[el.dataset.logo]
+    .replace(/id="([^"]+)"/g, `id="l${i}-$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#l${i}-$1)`);
   const svg = el.querySelector('svg');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
