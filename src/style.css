@@ -704,7 +704,7 @@ main > section.closing {
 .footer__base {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
   padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--linha);
-  font-size: .8125rem; color: var(--nevoa-45);
+  font-size: .8125rem; color: var(--nevoa-70);  /* 45% dava 3,9:1 em texto pequeno; 70% passa de 4,5:1 */
 }
 .footer__base p { margin: 0; }
 .footer__base a:hover { color: var(--nevoa); }

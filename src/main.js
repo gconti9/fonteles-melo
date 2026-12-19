@@ -157,27 +157,44 @@ if (finePointer && !reduce) {
   let lastX = 0;
   gsap.set(preview, { xPercent: -50, yPercent: -50 });
 
+  // A moldura só aparece com o cursor de fato sobre uma linha, e sempre com a foto dela.
+  // Antes ela abria no pointerenter da lista: numa rolagem longa (ex.: Início → Sócios),
+  // a lista passava sob o cursor parado, a moldura abria vazia e ficava presa na tela.
   let current = null;
+  let visible = false;
   const show = (src) => {
     if (current === imgs[src]) return;
     current?.classList.remove('is-on');
     current = imgs[src];
     current.classList.add('is-on');
   };
+  const open = (x, y) => {
+    if (visible) return;
+    visible = true;
+    gsap.set(preview, { x, y });
+    gsap.to(preview, { opacity: 1, scale: 1, duration: 0.5, ease: EASE, overwrite: 'auto' });
+  };
+  const close = () => {
+    if (!visible) return;
+    visible = false;
+    rTo(0);
+    gsap.to(preview, { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
+  };
 
-  index.addEventListener('pointerenter', (e) => {
-    gsap.set(preview, { x: e.clientX + 40, y: e.clientY });
-    gsap.to(preview, { opacity: 1, scale: 1, duration: 0.5, ease: EASE });
-  });
-  index.addEventListener('pointerleave', () => { rTo(0); gsap.to(preview, { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power2.out' }); });
+  index.addEventListener('pointerleave', close);
   index.addEventListener('pointermove', (e) => {
+    const row = e.target.closest('.index__row');
+    if (!row) { close(); return; }
+    show(row.dataset.img);
+    open(e.clientX + 40, e.clientY);
     xTo(e.clientX + 40);
     yTo(e.clientY);
     rTo(gsap.utils.clamp(-7, 7, (e.clientX - lastX) * 0.35)); // inclina na direção do gesto
     lastX = e.clientX;
-    const row = e.target.closest('.index__row');
-    if (row) show(row.dataset.img);
   });
+  // rolar sem mexer o mouse também fecha (o navegador nem sempre avisa a saída do cursor)
+  ScrollTrigger.create({ trigger: index, start: 'top bottom', end: 'bottom top', onLeave: close, onLeaveBack: close });
+  window.addEventListener('wheel', close, { passive: true });
 }
 
 /* ---------- Presença nacional: mapa ---------- */
@@ -358,8 +375,15 @@ function initMotion() {
   // Manifesto: palavras acendem conforme a leitura
   const words = document.querySelector('[data-words]');
   if (words) {
-    const split = SplitText.create(words, { type: 'words' });
-    gsap.fromTo(split.words, { opacity: 0.14 }, {
+    // leitor de tela: lê o texto inteiro numa cópia oculta; o texto animado fica fora da árvore
+    // (aria-label não é permitido em <p>, e palavras soltas seriam lidas uma a uma)
+    const leitura = document.createElement('p');
+    leitura.className = 'sr-only';
+    leitura.textContent = words.textContent.replace(/\s+/g, ' ').trim();
+    words.before(leitura);
+    const split = SplitText.create(words, { type: 'words', aria: 'hidden' });
+    // parte de 0,6 (contraste 3,8:1, acima dos 3:1 de texto grande): o efeito continua, o texto já é legível
+    gsap.fromTo(split.words, { opacity: 0.6 }, {
       opacity: 1,
       ease: 'none',
       stagger: 0.1,

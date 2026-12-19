@@ -29,6 +29,7 @@ npm run build    # gera dist/
 | [docs/LOCALIZACAO.md](docs/LOCALIZACAO.md) | Endereço, coordenadas, mapa e schema.org |
 | [docs/dados/escritorio.json](docs/dados/escritorio.json) | Dados de contato e sócios em JSON |
 | [docs/PENDENCIAS.md](docs/PENDENCIAS.md) | Divergências e perguntas para o Lucas |
+| [docs/SEO-E-MIGRACAO.md](docs/SEO-E-MIGRACAO.md) | Revisão de SEO técnico, testes e plano de migração para fontelesemelo.adv.br |
 | [docs/referencias/](docs/referencias/) | Apresentação Institucional 2026 (PDF + texto) |
 
 ## Estrutura

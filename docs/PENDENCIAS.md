@@ -64,3 +64,11 @@ Rascunho escrito a partir do funcionamento verificado do site novo (19/12/2026):
 Mantidos do aviso anterior (já publicado pelo escritório), revisar se continuam valendo: não comercialização e hipóteses de compartilhamento, ausência de decisões automatizadas, critérios gerais de retenção, público infantil.
 
 Antes de publicar: responder os itens acima, retirar todos os `<mark class="confirmar">` e o `<meta name="robots" content="noindex">` da página.
+
+## SEO e domínio (ver `docs/SEO-E-MIGRACAO.md`)
+
+33. Escolher entre migrar **em uma etapa** (site novo e domínio `fontelesemelo.adv.br` juntos) ou **em duas** (site novo no `.com.br` primeiro).
+34. Decidir o destino das 5 páginas de área e das 6 notícias do site antigo (criar páginas no site novo ou redirecionar). Inventário completo pelo sitemap do Yoast e pelo Search Console.
+35. Onde está o DNS do `fontelesemeloadv.com.br` e quais são os registros de e-mail (MX/SPF/DKIM/DMARC), para não derrubar o e-mail na virada.
+36. `fonteles-melo.vercel.app` está público e sem `canonical`: resolver no lançamento.
+37. Logo em PNG para gerar o favicon 48×48, o `apple-touch-icon` 180×180 e a imagem de compartilhamento 1200×630.
