@@ -237,7 +237,7 @@
 
       <div class="clients">
         <p class="clients__head" data-fade>Clientes em diversos setores</p>
-        <div class="marquee" aria-label="Setores atendidos" data-marquee>
+        <div class="marquee" role="group" aria-label="Setores atendidos" data-marquee>
           <div class="marquee__track">
             <ul>
               <li>Tecnologia e Segurança</li><li>Engenharia e Arquitetura</li><li>Imobiliárias</li><li>Comércio e Serviços</li><li>Financeiro</li><li>Condomínios</li>
@@ -400,8 +400,8 @@
         </div>
         <div class="field field--full">
           <label for="f-msg">Conte brevemente o caso</label>
-          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
-          <p class="field__help">Não envie documentos ou dados sensíveis por aqui. Ao enviar, você abre uma conversa no WhatsApp do escritório. Veja como tratamos seus dados na <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
+          <textarea id="f-msg" name="mensagem" rows="4" aria-describedby="f-msg-ajuda"></textarea>
+          <p class="field__help" id="f-msg-ajuda">Não envie documentos ou dados sensíveis por aqui. Ao enviar, você abre uma conversa no WhatsApp do escritório. Veja como tratamos seus dados na <a href="/politica-de-privacidade/">política de privacidade</a>.</p>
         </div>
         <button class="btn btn--primary form__submit" type="submit" data-magnetic><span>Agendar diagnóstico</span></button>
       </form>

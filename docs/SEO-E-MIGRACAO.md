@@ -47,9 +47,68 @@ Validação parcial no Opera desktop, feita pelo usuário com a prévia local em
 - Passar o mouse nas **fotos dos sócios** funcionou.
 - O link da política no rodapé e o índice da página abriram corretamente.
 
-**Não verificado no Opera:** a foto que segue o cursor nas linhas de **Atuações** (testada só no Chromium) e a rolagem com o cursor parado sobre a lista.
+**Não verificado no Opera nessa validação:** a foto que segue o cursor nas linhas de **Atuações** e a rolagem com o cursor parado sobre a lista. A foto das Atuações foi testada depois, em parte (ver abaixo).
+
+Segunda validação no Opera desktop, feita pelo usuário com a prévia local do **build `eefa476`** (19/12/2026). Esse build é **anterior às correções da seção 3.1**:
+- passar o mouse em **Família e Sucessões** e **Direito Cível** mostrou imagens diferentes, seguindo o ponteiro;
+- clicar no **+** de Direito Cível abriu a descrição;
+- o **Tab** levou o foco, visível, até Família e Sucessões; **Enter** a abriu e fechou a anterior; **Espaço** a fechou.
+
+Foi um teste pontual: **2 das 7 linhas**, sem leitor de tela, sem a rolagem com o cursor parado sobre a lista e sem as correções da seção 3.1. A aba e o servidor local foram encerrados depois.
 
 Não testado: leitores de tela reais (NVDA/VoiceOver) e o site publicado, que o ambiente de trabalho não consegue acessar.
+
+### 3.1 Segunda rodada de testes e correções (19/12/2026)
+
+Todos executados no **Chromium** deste ambiente (único navegador disponível aqui), com o build de produção.
+
+**Atuações (16 verificações, todas OK):**
+- passar o mouse em cada uma das 7 linhas mostra a foto certa da área, com a moldura visível;
+- girar a roda do mouse sobre uma linha fecha a moldura, e mexer o mouse de novo a reabre;
+- sair da lista fecha a moldura;
+- clicar abre a área (`aria-expanded="true"`, texto visível) e fecha a que estava aberta; clicar de novo fecha;
+- Enter abre e Espaço fecha pelo teclado, com foco visível (contorno de 2 px);
+- só com o teclado (mouse fora da lista), a moldura não abre;
+- no celular (Pixel 7 emulado), o toque abre a área e a moldura não existe;
+- com movimento reduzido, a moldura não abre e o acordeão funciona;
+- nenhum erro de JavaScript.
+
+**Problemas encontrados e corrigidos:**
+
+| # | Problema verificado | Correção | Arquivo |
+|---|---|---|---|
+| 8 | Com o menu do celular aberto, o Tab saía do menu e percorria a página escondida atrás dele | Com o menu aberto, a página, o rodapé e o link "Ir para o conteúdo" ficam `inert`; Esc fecha e libera. Na home e na política | `src/main.js`, `src/pagina.js` |
+| 9 | Áreas de Atuações fechadas continuavam sendo lidas por leitor de tela, e as linhas não diziam o que controlam | Cada linha ganhou `aria-controls`; o texto fechado fica com `aria-hidden="true"` | `src/main.js` |
+| 10 | Sem JavaScript, as descrições das 7 áreas ficavam escondidas para sempre (já era assim antes) | O recolhimento só vale quando o JS carrega; sem JS, as descrições aparecem abertas | `src/style.css` |
+| 11 | Em telas de 320 px havia rolagem lateral: home com 349 px e política com 368 px (critério 1.4.10, Reflow) | Colunas com `minmax(0, 1fr)` e quebra de e-mails longos. Agora as duas páginas têm 320 px | `src/style.css` |
+| 12 | A nota "Não envie documentos…" do formulário não estava ligada ao campo do caso | `aria-describedby` no campo | `index.html` |
+| 13 | Faixa de setores com `aria-label` sem papel (o axe pedia revisão) | `role="group"` | `index.html` |
+| 14 | Depois de abrir uma área (ou redimensionar a janela), o menu do topo perdia o fundo escuro e ficava quase invisível sobre a seção clara (já era assim antes) | Depois de cada recálculo de posições, o fundo do menu volta a seguir a posição real da página | `src/main.js` |
+
+**Resultados após as correções:**
+
+| Verificação | Resultado |
+|---|---|
+| Lighthouse móvel | Acessibilidade **100** na home e na política; Práticas 100. SEO local segue 92 e 54 pelos motivos já explicados (servidor local e `noindex` de propósito) |
+| axe, home e política | Sem violações e sem itens para revisar, fora os 9 avisos de contraste da faixa de setores fora da tela (ver acima) |
+| Ordem do Tab na home | Começa no "Ir para o conteúdo" (visível ao receber foco) e segue a ordem visual: menu, hero, áreas, estados do mapa, projeto, sócios, conteúdo, formulário e rodapé, sem elementos invisíveis no caminho |
+| Menu do celular aberto (home e política) | O Tab percorre só o menu e o topo; Esc fecha e devolve a página |
+| Sem JavaScript | As 7 descrições das áreas ficam visíveis e o manifesto aparece normal |
+| Menu do topo | Mantém o fundo após abrir uma área, redimensionar a janela e recarregar no meio da página |
+| Regressão | O quadro vazio não aparece após Início → Sócios; a seção de etapas continua presa durante a rolagem em 1280, 1366 e 1536 px; privacidade sem mudanças (só o próprio site, 0 cookies, só `fm-intro`) |
+
+### 3.2 O que ainda depende de validação
+
+- **Opera, sobre o build com as correções da seção 3.1** (ainda não testado no Opera): menu do celular sem deixar o foco escapar, áreas fechadas fora da leitura, telas de 320 px, menu do topo mantendo o fundo depois de abrir uma área, e as descrições visíveis sem JavaScript.
+- **Opera, Atuações** (parcialmente validado no build `eefa476`: 2 das 7 linhas, com mouse e teclado): faltam as outras 5 linhas e a rolagem com o cursor parado sobre a lista. Aqui só há Chromium, que é o mesmo motor do Opera, mas não substitui o teste no navegador.
+- **Leitores de tela reais** (NVDA, VoiceOver, TalkBack): o axe e o Lighthouse checam regras automáticas, não a experiência de quem usa leitor de tela.
+- **Firefox e Safari:** não estão instalados neste ambiente.
+- **Celulares reais:** só houve emulação (Pixel 7 e 320 px).
+- **Site publicado:** este ambiente não acessa `fonteles-melo.vercel.app`.
+
+### 3.3 Achado que depende de decisão de design
+
+- **Pausar o vídeo e a faixa de setores** (critério WCAG 2.2.2, nível A). O vídeo do topo e a faixa de setores se movem sozinhos por mais de 5 segundos e não têm botão de pausa. Hoje eles param com a preferência de movimento reduzido do sistema e, no caso da faixa, ao passar o mouse, mas isso não cumpre o critério. A solução é um botão discreto de pausar/retomar, que muda o visual e por isso fica para decisão.
 
 ## 4. O retângulo vazio (Opera desktop)
 

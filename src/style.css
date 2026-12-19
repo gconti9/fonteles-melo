@@ -399,10 +399,13 @@ main > section {
 }
 .index__icon { font-size: 1.5rem; transition: transform .6s var(--ease-out); flex: none; }
 .index__row[aria-expanded="true"] .index__icon { transform: rotate(45deg); }
-.index__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
-.index__body > p { overflow: hidden; margin: 0; color: var(--nevoa-70); max-width: 52ch; font-size: var(--fs-lead); }
-.index__row[aria-expanded="true"] + .index__body { grid-template-rows: 1fr; }
-.index__row[aria-expanded="true"] + .index__body > p { padding-bottom: 2rem; }
+.index__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .6s var(--ease-out); }
+.index__body > p { overflow: hidden; margin: 0; color: var(--nevoa-70); max-width: 52ch; font-size: var(--fs-lead); padding-bottom: 2rem; }
+/* recolhe só com JS: sem ele, as descrições das áreas ficam visíveis */
+.js .index__body { grid-template-rows: 0fr; }
+.js .index__body > p { padding-bottom: 0; }
+.js .index__row[aria-expanded="true"] + .index__body { grid-template-rows: 1fr; }
+.js .index__row[aria-expanded="true"] + .index__body > p { padding-bottom: 2rem; }
 
 @media (hover: hover) and (pointer: fine) {
   .index:hover .index__title { color: var(--nevoa-45); }
@@ -585,7 +588,7 @@ main > section.process { max-width: none; padding-inline: 0; overflow: clip; }
 
 /* ---------- 6. Diagnóstico ---------- */
 
-.diag { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+.diag { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
 /* faixa em verde da marca de ponta a ponta: muda o tom no meio da página */
 main > section.diag { background: var(--verde); box-shadow: 0 0 0 100vmax var(--verde); clip-path: inset(0 -100vmax); }
 .diag__intro {
@@ -618,7 +621,7 @@ main > section.diag { background: var(--verde); box-shadow: 0 0 0 100vmax var(--
 .form__submit { grid-column: 1 / -1; justify-self: start; }
 
 @media (max-width: 900px) {
-  .diag { grid-template-columns: 1fr; }
+  .diag { grid-template-columns: minmax(0, 1fr); }
   .form { grid-template-columns: 1fr; }
 }
 
@@ -762,11 +765,14 @@ mark.confirmar {
 }
 
 @media (max-width: 900px) {
-  .legal { grid-template-columns: 1fr; }
+  .legal { grid-template-columns: minmax(0, 1fr); }
   .legal__sumario { position: static; }
   .legal__ficha { grid-template-columns: 1fr; gap: .2rem; }
   .legal__ficha dd + dt { margin-top: .8rem; }
 }
+
+/* e-mails e endereços longos quebram em telas estreitas (320 px) em vez de alargar a página */
+a[href^="mailto:"], .legal__texto, .legal__sumario a { overflow-wrap: anywhere; }
 
 /* ---------- Estados iniciais de animação (só com JS e movimento permitido) ---------- */
 

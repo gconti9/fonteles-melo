@@ -47,6 +47,8 @@ const setMenu = (open) => {
   toggle.setAttribute('aria-expanded', String(open));
   toggle.querySelector('.sr-only').textContent = open ? 'Fechar menu' : 'Abrir menu';
   nav.classList.toggle('menu-open', open);
+  // com o menu aberto, o teclado e o leitor de tela não alcançam a página por trás
+  document.querySelectorAll('.skip, main, footer').forEach((el) => (el.inert = open));
 };
 toggle.addEventListener('click', () => setMenu(menu.hidden));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));

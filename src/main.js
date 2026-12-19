@@ -98,6 +98,8 @@ function openMenu() {
   toggle.setAttribute('aria-expanded', 'true');
   toggle.querySelector('.sr-only').textContent = 'Fechar menu';
   nav.classList.add('menu-open');
+  // com o menu aberto, o teclado e o leitor de tela não alcançam a página por trás
+  document.querySelectorAll('.skip, main, footer').forEach((el) => (el.inert = true));
   lenis?.stop();
   if (!reduce) gsap.fromTo(menu.querySelectorAll('a'), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.05, ease: EASE });
 }
@@ -107,6 +109,7 @@ function closeMenu() {
   toggle.setAttribute('aria-expanded', 'false');
   toggle.querySelector('.sr-only').textContent = 'Abrir menu';
   nav.classList.remove('menu-open');
+  document.querySelectorAll('.skip, main, footer').forEach((el) => (el.inert = false));
   lenis?.start();
 }
 toggle.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
@@ -124,16 +127,31 @@ ScrollTrigger.create({
     nav.classList.toggle('is-hidden', self.direction === 1 && y > window.innerHeight * 0.6);
   },
 });
+// O recálculo do ScrollTrigger (ao abrir uma área, redimensionar ou terminar de carregar) mede a
+// página a partir do topo e dispara o onUpdate com rolagem 0: o menu perdia o fundo e ficava quase
+// invisível sobre as seções claras. Depois do recálculo, o fundo volta a seguir a posição real.
+ScrollTrigger.addEventListener('refresh', () => nav.classList.toggle('is-solid', window.scrollY > 40));
 
 /* ---------- Atuações: acordeão + foto que segue o cursor ---------- */
 
 const index = document.querySelector('[data-index]');
 const rows = [...index.querySelectorAll('.index__row')];
+// cada linha controla o seu texto; fechado, o texto sai da leitura (sem JS, tudo fica aberto)
+const setAberto = (row, aberto) => {
+  row.setAttribute('aria-expanded', String(aberto));
+  row.nextElementSibling.setAttribute('aria-hidden', String(!aberto));
+};
+rows.forEach((row, i) => {
+  const body = row.nextElementSibling;
+  body.id = `atuacao-${i + 1}`;
+  row.setAttribute('aria-controls', body.id);
+  setAberto(row, row.getAttribute('aria-expanded') === 'true');
+});
 rows.forEach((row) => {
   row.addEventListener('click', () => {
     const open = row.getAttribute('aria-expanded') === 'true';
-    rows.forEach((r) => r.setAttribute('aria-expanded', 'false'));
-    row.setAttribute('aria-expanded', String(!open));
+    rows.forEach((r) => setAberto(r, false));
+    setAberto(row, !open);
     // o acordeão muda a altura da página: recalcula os gatilhos ao fim da transição
     setTimeout(() => ScrollTrigger.refresh(), 650);
   });

@@ -72,3 +72,5 @@ Antes de publicar: responder os itens acima, retirar todos os `<mark class="conf
 35. Onde está o DNS do `fontelesemeloadv.com.br` e quais são os registros de e-mail (MX/SPF/DKIM/DMARC), para não derrubar o e-mail na virada.
 36. `fonteles-melo.vercel.app` está público e sem `canonical`: resolver no lançamento.
 37. Logo em PNG para gerar o favicon 48×48, o `apple-touch-icon` 180×180 e a imagem de compartilhamento 1200×630.
+38. **Botão de pausa** para o vídeo do topo e a faixa de setores (WCAG 2.2.2). Decidir o visual; ver `docs/SEO-E-MIGRACAO.md`, seção 3.3.
+39. Validar no **Opera** e com **leitor de tela** as correções da segunda rodada (seção 3.2 do relatório). Em 19/12/2026 o usuário testou Atuações no Opera sobre o build `eefa476`, anterior a essas correções: 2 das 7 linhas, com mouse e teclado, OK.
