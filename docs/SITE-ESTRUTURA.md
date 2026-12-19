@@ -141,3 +141,9 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 - `src/assets/mapa-brasil.svg`: gerado a partir do GeoJSON dos estados (click_that_hood, dados IBGE), simplificado com mapshaper (4%) e projetado em Mercator com d3-geo. Camadas: `mapa__ufs` (todos os estados), `mapa__ativos` (os 8 estados, com `data-uf`), `mapa__rotas` (curvas de Fortaleza a cada estado), `mapa__pins` (números) e `mapa__sede`.
 - Gerar de novo: comandos no topo de `scripts/gerar-mapa.mjs`.
 - Frentes por estado ficam em `FRENTES`, em `src/main.js`. Para mudar a lista de estados, mudar `order` no script, os botões em `index.html` e `FRENTES`.
+
+## Cartão de compartilhamento
+
+- `public/img/cartao-compartilhamento.jpg` (1200×630, JPG): imagem que aparece ao compartilhar o link no WhatsApp, LinkedIn, Facebook e X. Ligada pelas tags `og:image` e `twitter:image` da página inicial.
+- As tags usam o endereço completo em `https://fontelesemelo.adv.br/`, porque essas redes não aceitam caminho relativo. Se o domínio principal mudar, trocar o endereço nas páginas que usam o cartão.
+- Gerar de novo (após mudar frase, foto ou logo): `node scripts/gerar-cartao.mjs`. Usa as fontes do site, `src/assets/logo-horizontal.svg` e `public/img/hero-predio.webp`.
