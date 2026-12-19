@@ -142,6 +142,12 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 - Gerar de novo: comandos no topo de `scripts/gerar-mapa.mjs`.
 - Frentes por estado ficam em `FRENTES`, em `src/main.js`. Para mudar a lista de estados, mudar `order` no script, os botões em `index.html` e `FRENTES`.
 
+## Cartão de compartilhamento
+
+- `public/img/cartao-compartilhamento.jpg` (1200×630, JPG): imagem que aparece ao compartilhar o link no WhatsApp, LinkedIn, Facebook e X. Ligada pelas tags `og:image` e `twitter:image` da página inicial e da política de privacidade.
+- As tags usam o endereço completo em `https://fontelesemelo.adv.br/`, porque essas redes não aceitam caminho relativo. Se o domínio principal mudar, trocar o endereço nas duas páginas.
+- Gerar de novo (após mudar frase, foto ou logo): `node scripts/gerar-cartao.mjs`. Usa as fontes do site, `src/assets/logo-horizontal.svg` e `public/img/hero-predio.webp`.
+
 ## Páginas internas
 
 - `politica-de-privacidade/index.html` → `/politica-de-privacidade/`. Usa `src/pagina.js` (fontes, estilo, logos, ícones e menu, sem rolagem suave nem animações) e as classes `.legal*` de `src/style.css`. O rodapé é uma cópia do da home: ao mudar um, mudar o outro.
