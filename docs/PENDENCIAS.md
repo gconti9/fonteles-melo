@@ -33,7 +33,7 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 
 ## Fotos
 
-17. Pedir **originais em alta** dos retratos dos sócios e das fotos do escritório (no servidor só há 600–700 px).
+17. Retratos dos sócios: resolvido, novos retratos de 2026 em `assets/socios/` (864×1152). Ainda faltam originais em alta das fotos do escritório.
 18. Confirmar direitos da foto do prédio BS Design e das aéreas de Fortaleza.
 19. Substituir as imagens de banco de imagens das áreas de atuação (ideal: fotos próprias ou grafismo das barras).
 

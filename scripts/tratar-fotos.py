@@ -30,8 +30,9 @@ FOTOS = {
     "hero-predio-900": ("escritorio/bs-design-corporate-towers.jpg", 900, None),
     "sala-individual": ("escritorio/sala-reuniao-individual.jpeg", 680, None),
     "sala-reunioes": ("escritorio/sala-reunioes-1.jpeg", 680, None),
-    "socio-lucas": ("socios/lucas-melo.png", 600, None),
-    "socio-diego": ("socios/diego-fonteles.png", 713, None),
+    # retratos de 2026 (originais em assets/socios/)
+    "socio-lucas": ("../socios/lucas-melo-2026.jpg", 864, None),
+    "socio-diego": ("../socios/diego-fonteles-2026.jpg", 864, None),
 }
 
 
