@@ -311,7 +311,11 @@ form.addEventListener('submit', (e) => {
     `Assunto: ${form.area.value}`,
     form.mensagem.value.trim() && `Caso: ${form.mensagem.value.trim()}`,
   ].filter(Boolean).join('\n');
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  // nova aba no computador; se o navegador bloquear (celular, Instagram, Safari), abre na mesma aba
+  const aba = window.open(url, '_blank');
+  if (aba) aba.opener = null;
+  else window.location.href = url;
 });
 
 /* ---------- Animações ---------- */
@@ -470,7 +474,8 @@ function initMotion() {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: () => `+=${distance()}`,
+        // 1,5 px de rolagem por px de painel: as etapas passam devagar, uma a uma
+        end: () => `+=${distance() * 1.5}`,
         pin: true,
         scrub: 1,
         invalidateOnRefresh: true,
@@ -497,6 +502,12 @@ function initMotion() {
       scrollTrigger: { trigger: m, start: 'top 78%', end: 'center 45%', scrub: true },
     }));
   });
+
+  // recalcula as posições quando tudo terminar de carregar (imagens, vídeo):
+  // se algo acima do processo mudar de altura, o trecho fixo continua começando no lugar certo
+  if (document.readyState === 'complete') ScrollTrigger.refresh();
+  else window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  ScrollTrigger.sort();
 
   window.__fmHeroDone = () => { heroDone = true; };
   intro(lineSplits);
