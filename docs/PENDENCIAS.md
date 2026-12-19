@@ -28,7 +28,7 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 12. Há outros advogados/equipe para apresentar?
 13. Notícias: manter as 6? As de jurisprudência (camping, agência) parecem reproduzidas de portal jurídico — confirmar autoria/direitos.
 14. Projeto **LGPD Explica**: é do escritório? Merece página própria?
-15. **Política de cookies** não existe (404). Redigir uma.
+15. **Política de cookies** não existe (404) no site antigo. No novo, a política de privacidade cobre o tema: o site não usa cookies.
 16. Textos atuais têm erros a revisar (ex.: "Ações Indenizatória", "nossas clientes", "á função parental").
 
 ## Fotos
@@ -47,3 +47,20 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 22. Os perfis do LinkedIn exigem login e não puderam ser lidos. As bios usam só o que é público e confirmado: áreas do site atual e o Lucas como idealizador do LGPD Explica. Pedir aos dois o texto do "Sobre" e a formação (graduação, pós, certificações) para completar.
 23. Em buscas aparecem "Lucas Melo, DPO do Grupo Jangadeiro" (OAB-CE, 2023) e "Lucas Melo da Cunha, OAB-CE 41.994" na comissão de proteção de dados da OAB-CE (2022). Confirmar se é o mesmo Lucas antes de citar no site; são ótimas credenciais.
 24. Diego: confirmar áreas e uma credencial ou trajetória para dar peso à bio.
+
+## Política de privacidade (rascunho em `politica-de-privacidade/index.html`)
+
+Rascunho escrito a partir do funcionamento verificado do site novo (19/12/2026): sem cookies, sem ferramentas de análise, sem requisições a terceiros; só o item `fm-intro` no `sessionStorage`; formulário que não grava nada e abre o WhatsApp (85) 3022-2191. Os trechos marcados em amarelo ("A confirmar") precisam de resposta do escritório:
+
+25. **CNPJ** do escritório (e nome exato do registro, se diferente de "Fonteles & Melo Advogados Associados").
+26. **Encarregado (DPO)**: nome, e se terá e-mail próprio. O aviso antigo usava o Gmail.
+27. **Base legal** do formulário: proposta é o art. 7º, V, da LGPD (procedimentos preliminares a contrato, a pedido do titular).
+28. **Hospedagem (Vercel)**: quais registros de acesso ficam guardados e por quanto tempo; e se o escritório guarda registros de acesso nos termos do art. 15 do Marco Civil.
+29. **Prazo de guarda** das conversas de contato que não viram atendimento.
+30. **Medidas de segurança** do escritório no WhatsApp, no e-mail e no armazenamento de documentos.
+31. **Sala e CEP** (itens 1 e 2 acima) também aparecem na política.
+32. **Data de publicação**, que entra como "Última atualização".
+
+Mantidos do aviso anterior (já publicado pelo escritório), revisar se continuam valendo: não comercialização e hipóteses de compartilhamento, ausência de decisões automatizadas, critérios gerais de retenção, público infantil.
+
+Antes de publicar: responder os itens acima, retirar todos os `<mark class="confirmar">` e o `<meta name="robots" content="noindex">` da página.

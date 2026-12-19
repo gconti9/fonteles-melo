@@ -141,3 +141,9 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 - `src/assets/mapa-brasil.svg`: gerado a partir do GeoJSON dos estados (click_that_hood, dados IBGE), simplificado com mapshaper (4%) e projetado em Mercator com d3-geo. Camadas: `mapa__ufs` (todos os estados), `mapa__ativos` (os 8 estados, com `data-uf`), `mapa__rotas` (curvas de Fortaleza a cada estado), `mapa__pins` (números) e `mapa__sede`.
 - Gerar de novo: comandos no topo de `scripts/gerar-mapa.mjs`.
 - Frentes por estado ficam em `FRENTES`, em `src/main.js`. Para mudar a lista de estados, mudar `order` no script, os botões em `index.html` e `FRENTES`.
+
+## Páginas internas
+
+- `politica-de-privacidade/index.html` → `/politica-de-privacidade/`. Usa `src/pagina.js` (fontes, estilo, logos, ícones e menu, sem rolagem suave nem animações) e as classes `.legal*` de `src/style.css`. O rodapé é uma cópia do da home: ao mudar um, mudar o outro.
+- `vite.config.js` lista cada HTML como entrada do build. Página nova = nova entrada ali.
+- `mark.confirmar` destaca em amarelo o que falta confirmar num rascunho; não deve ir ao ar.

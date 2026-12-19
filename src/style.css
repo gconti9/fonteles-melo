@@ -614,6 +614,7 @@ main > section.diag { background: var(--verde); box-shadow: 0 0 0 100vmax var(--
 .field [aria-invalid="true"] { border-bottom-color: #ffb4a8; }
 .field__error { margin: 0; font-size: .875rem; color: #ffcabf; }
 .field__help { margin: .25rem 0 0; font-size: .875rem; color: var(--nevoa-70); }
+.field__help a { color: var(--nevoa); text-decoration: underline; }
 .form__submit { grid-column: 1 / -1; justify-self: start; }
 
 @media (max-width: 900px) {
@@ -710,6 +711,61 @@ main > section.closing {
 
 @media (max-width: 768px) {
   .footer { grid-template-columns: 1fr; }
+}
+
+/* ---------- Páginas internas: política de privacidade ---------- */
+
+.legal-head {
+  max-width: var(--max); margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(3rem, 8vw, 7rem)) var(--pad-x) clamp(3rem, 7vw, 6rem);
+}
+.legal-head__voltar { margin-bottom: 2.5rem; color: var(--nevoa-70); }
+.legal-head__voltar:hover { color: var(--nevoa); }
+.legal-head__data { margin: 1.5rem 0 0; font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; color: var(--nevoa-70); }
+
+.legal {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 7rem); align-items: start;
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(4rem, 8vw, 7rem) var(--pad-x);
+}
+.legal__sumario { position: sticky; top: calc(var(--nav-h) + 2rem); }
+.legal__sumario-titulo { margin: 0 0 1rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--nevoa-70); }
+.legal__sumario ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.legal__sumario li { border-bottom: 1px solid var(--linha); }
+.legal__sumario a { display: block; padding: .6rem 0; font-size: .9rem; color: var(--nevoa-70); transition: color .3s linear; }
+.legal__sumario a:hover { color: var(--nevoa); }
+
+.legal__texto { max-width: 68ch; }
+.legal__texto section { scroll-margin-top: calc(var(--nav-h) + 2rem); }
+.legal__texto section + section { margin-top: clamp(3rem, 5vw, 4rem); padding-top: clamp(3rem, 5vw, 4rem); border-top: 1px solid var(--linha); }
+.legal__texto h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.1; margin: 0 0 1.25rem; }
+.legal__texto h3 { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; margin: 2rem 0 .6rem; }
+.legal__texto p, .legal__texto li { color: var(--nevoa-70); text-wrap: pretty; }
+.legal__texto p { margin: 0 0 1rem; }
+.legal__texto strong { color: var(--nevoa); font-weight: 500; }
+.legal__texto ul { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .5rem; }
+.legal__texto a { color: var(--nevoa); text-decoration: underline; text-decoration-color: var(--linha-forte); }
+.legal__texto a:hover { text-decoration-color: currentColor; }
+.legal__texto code { font-size: .9em; background: var(--verde-2); padding: .1em .35em; }
+.legal__resumo { background: var(--verde-2); padding: clamp(1.5rem, 3vw, 2.5rem); outline: 1px solid var(--linha); outline-offset: -1px; }
+.legal__resumo ul { list-style: none; padding: 0; gap: 1rem; margin: 0; }
+.legal__ficha { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 2rem; margin: 1.25rem 0 1.5rem; }
+.legal__ficha dt { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--nevoa); padding-top: .2rem; }
+.legal__ficha dd { margin: 0; color: var(--nevoa-70); }
+.legal__ficha dd mark.confirmar { display: inline-block; margin-top: .3rem; }
+
+/* marcador de rascunho: o que o escritório precisa confirmar antes de publicar */
+mark.confirmar {
+  background: #fde9a8; color: #4a3700; padding: .05em .4em;
+  font-size: .85em; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+@media (max-width: 900px) {
+  .legal { grid-template-columns: 1fr; }
+  .legal__sumario { position: static; }
+  .legal__ficha { grid-template-columns: 1fr; gap: .2rem; }
+  .legal__ficha dd + dt { margin-top: .8rem; }
 }
 
 /* ---------- Estados iniciais de animação (só com JS e movimento permitido) ---------- */
