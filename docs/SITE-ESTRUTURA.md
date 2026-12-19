@@ -162,3 +162,13 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 - Seções: abertura com foto e botões (diagnóstico e WhatsApp com mensagem da área), "Como atuamos", "O que fazemos", bloco extra opcional (método da Assessoria Contínua), "Presentes em cada etapa" e "Quem cuida do seu caso" (mesmos textos da home), chamada final e links para as outras áreas.
 - Na home, cada área do acordeão tem o link "Conhecer a área". Fechada, a descrição fica `inert`, para o link não receber foco escondido.
 - Estão com `noindex` até o lançamento; os textos aguardam aprovação dos sócios (`docs/PENDENCIAS.md`).
+
+## Artigos
+
+- Lista em `/artigos/` e cada artigo em `/artigos/<slug>/`, com o mesmo slug do site antigo.
+- **Não editar o HTML.** Cada artigo é um arquivo Markdown em `conteudo/artigos/<slug>.md`, com um cabeçalho (título, data, área, resumo, imagem, autoria a confirmar, outra publicação). As instruções dos campos estão no topo de `scripts/gerar-artigos.mjs`. Depois de editar ou criar um `.md`, rodar `node scripts/gerar-artigos.mjs`.
+- O artigo mostra a área (com link para a página dela), a data, o resumo, a foto, o texto e uma caixa lateral com "Agendar diagnóstico"; no fim, até 3 outros artigos.
+- Artigo sem foto usa o grafismo das três barras na lista.
+- Na home, os 3 destaques do blog, o "Conhecer o projeto" do LGPD Explica e o link "Todos os artigos" apontam para as páginas novas.
+- Estão com `noindex` até o lançamento; autoria e revisão jurídica em `docs/PENDENCIAS.md`.
+- Os textos originais extraídos do site antigo continuam em `docs/conteudo/midia/`, para comparação.

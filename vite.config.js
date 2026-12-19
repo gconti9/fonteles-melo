@@ -6,10 +6,18 @@ const raiz = import.meta.dirname;
 
 // Site com mais de uma página: cada HTML vira uma entrada do build.
 // /politica-de-privacidade/ é servida a partir de politica-de-privacidade/index.html,
-// e cada área de atuação a partir de atuacao/<área>/index.html (geradas por scripts/gerar-areas.mjs).
+// cada área de atuação a partir de atuacao/<área>/index.html (geradas por scripts/gerar-areas.mjs)
+// e cada artigo a partir de artigos/<slug>/index.html.
 const areas = existsSync(resolve(raiz, 'atuacao'))
   ? readdirSync(resolve(raiz, 'atuacao'), { withFileTypes: true })
       .filter((d) => d.isDirectory() && existsSync(resolve(raiz, 'atuacao', d.name, 'index.html')))
+      .map((d) => d.name)
+  : [];
+
+// Artigos: artigos/index.html (lista) e artigos/<slug>/index.html (gerados por scripts/gerar-artigos.mjs).
+const artigos = existsSync(resolve(raiz, 'artigos'))
+  ? readdirSync(resolve(raiz, 'artigos'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(resolve(raiz, 'artigos', d.name, 'index.html')))
       .map((d) => d.name)
   : [];
 
@@ -39,6 +47,8 @@ export default defineConfig({
         main: resolve(raiz, 'index.html'),
         privacidade: resolve(raiz, 'politica-de-privacidade/index.html'),
         ...Object.fromEntries(areas.map((a) => [`area-${a}`, resolve(raiz, 'atuacao', a, 'index.html')])),
+        ...(existsSync(resolve(raiz, 'artigos/index.html')) ? { artigos: resolve(raiz, 'artigos/index.html') } : {}),
+        ...Object.fromEntries(artigos.map((a) => [`artigo-${a}`, resolve(raiz, 'artigos', a, 'index.html')])),
       },
     },
   },

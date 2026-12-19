@@ -159,14 +159,14 @@ Levantadas em 18/12/2026 (`docs/conteudo/`). Antes de migrar, completar com o si
 | `/assessoria-empresarial/` | `/atuacao/direito-empresarial/` (rascunho pronto) |
 | `/cobranca-judicial-de-dividas/` | `/atuacao/execucao-de-dividas/` (rascunho pronto) |
 | `/atuacao-juridica-para-condominios/` | `/atuacao/execucao-de-dividas/` (rascunho pronto; tem o item Condomínios) |
-| `/holding-e-offshore-no-planejamento-sucessorio-como-proteger-o-patrimonio-e-evitar-conflitos-familiares/` | mesmo caminho no site novo (post migrado) |
-| `/lgpd-explica-educacao-privacidade-e-protecao-de-dados-pessoais-no-brasil/` | mesmo caminho (post migrado) |
-| `/meios-e-procedimentos-de-cobrancas-a-condominos-inadimplentes/` | mesmo caminho (post migrado) |
-| `/brasileiros-sofrem-com-excesso-de-juros-abusivos-e-endividamento/` | mesmo caminho (post migrado) |
+| `/holding-e-offshore-no-planejamento-sucessorio-como-proteger-o-patrimonio-e-evitar-conflitos-familiares/` | `/artigos/` + mesmo slug (rascunho pronto) |
+| `/lgpd-explica-educacao-privacidade-e-protecao-de-dados-pessoais-no-brasil/` | `/artigos/` + mesmo slug (rascunho pronto) |
+| `/meios-e-procedimentos-de-cobrancas-a-condominos-inadimplentes/` | `/artigos/` + mesmo slug (rascunho pronto) |
+| `/brasileiros-sofrem-com-excesso-de-juros-abusivos-e-endividamento/` | `/artigos/` + mesmo slug (rascunho; revisão jurídica pendente) |
 | `/por-vazar-dados-camping-indenizara-homem-ameacado-por-suposto-atropelamento/` | a decidir: confirmar direitos autorais (pendência 13) |
 | `/agencia-deve-devolver-taxa-de-servico-apos-viagem-cancelada-decide-tj-sp/` | a decidir: confirmar direitos autorais (pendência 13) |
 
-Manter o mesmo caminho nos posts migrados simplifica os redirects: basta trocar o domínio.
+Os posts migrados mantêm o slug, dentro de `/artigos/`: cada redirect é `/<slug>/` → `/artigos/<slug>/`.
 
 ### 7.3 Antes da virada (sem afetar o site atual)
 
@@ -216,7 +216,7 @@ Sitemap: https://fontelesemelo.adv.br/sitemap.xml
   <url><loc>https://fontelesemelo.adv.br/</loc></url>
   <url><loc>https://fontelesemelo.adv.br/politica-de-privacidade/</loc></url>
   <url><loc>https://fontelesemelo.adv.br/atuacao/direito-civel/</loc></url>
-  <!-- + as outras 6 páginas de área e os posts migrados -->
+  <!-- + as outras 6 páginas de área, /artigos/ e os artigos aprovados -->
 </urlset>
 ```
 

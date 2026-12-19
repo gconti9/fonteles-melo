@@ -85,3 +85,15 @@ Textos em `scripts/areas-dados.mjs`, reescritos a partir do site antigo e da Apr
 43. **Assessoria Contínua**: o método tem só os nomes das 5 etapas. Se quiserem, uma frase para cada.
 44. **Responsável por área**: hoje as páginas mostram os dois sócios. Se cada área tiver um responsável, indicar.
 45. Retirar o `noindex` das 7 páginas no lançamento (item 19 vale também aqui: fotos ainda de banco de imagens).
+
+## Artigos migrados (rascunho em `/artigos/`)
+
+Textos em `conteudo/artigos/`. Migrados do site antigo com correção de digitação e formatação; os trechos a conferir estão marcados em amarelo no próprio artigo.
+
+46. **Autoria de 3 artigos.** Holding e offshore, Cobrança de condôminos e Juros abusivos terminam, no site antigo, com um link para o Migalhas (seção "Depeso", de artigos assinados). Confirmar se os autores são os sócios. Se forem de terceiros, não publicar sem autorização. Se forem dos sócios, indicar o nome do autor para aparecer no artigo.
+47. **Juros abusivos (2023): revisão jurídica.** O texto diz que juros acima da taxa média de mercado são ilegais por lei; para instituições financeiras não há teto legal, e a abusividade é avaliada caso a caso. Também cita a iniciativa "Cidadão 2.0" e "acima de 300% ao ano" sem fonte. Na migração, trechos repetidos foram condensados, um subtítulo sem texto e uma frase sem sentido foram retirados (original em `docs/conteudo/midia/`). Sugestão: reescrever ou não migrar e redirecionar para `/atuacao/direito-civel/`.
+48. **Cobrança de condôminos (2023):** conferir o artigo do CPC (o texto cita o 784, VIII; as cotas de condomínio estão no inciso X), o número e o teor do REsp 1.247.020 e quais decisões do STJ o primeiro parágrafo menciona.
+49. **Holding e offshore:** atualizar o trecho sobre tributação de heranças no exterior à luz da reforma tributária (EC 132/2023) e da lei do ITCMD do estado.
+50. **LGPD Explica:** "posiciona-se como ponto de referência" virou "busca ser um ponto de referência". Conferir.
+51. As 2 notícias de jurisprudência (camping e agência de viagem) não foram migradas: depende do item 13 (direitos autorais).
+52. Retirar o `noindex` da lista e dos artigos aprovados no lançamento.
