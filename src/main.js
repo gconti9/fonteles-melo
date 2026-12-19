@@ -465,8 +465,9 @@ function initMotion() {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 1024px)', () => {
     const section = document.querySelector('[data-process]');
+    gsap.set(section, { minHeight: '100svh', display: 'flex', flexDirection: 'column', justifyContent: 'center' });
     const track = document.querySelector('[data-process-track]');
-    const distance = () => track.scrollWidth - window.innerWidth;
+    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
     const setProgress = gsap.quickSetter('[data-process-progress]', 'scaleX');
     const pan = gsap.to(track, {
       x: () => -distance(),
@@ -474,8 +475,8 @@ function initMotion() {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        // 1,5 px de rolagem por px de painel: as etapas passam devagar, uma a uma
-        end: () => `+=${distance() * 1.5}`,
+        // Mantém a seção fixa enquanto as etapas passam com mais tempo de leitura.
+        end: () => `+=${Math.max(distance() * 2, window.innerHeight * 3)}`,
         pin: true,
         scrub: 1,
         invalidateOnRefresh: true,
