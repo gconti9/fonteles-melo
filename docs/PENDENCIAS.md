@@ -12,6 +12,8 @@ Itens encontrados no levantamento que precisam de decisão antes de construir o 
 | 4 | **E-mail** | Resolvido: e-mail oficial é `contato@fontelesemeloadv.com.br` (confirmado em 18/12/2026). O site atual ainda mostra o Gmail. |
 | 5 | **Experiência** | Site diz "mais de 10 anos". Continua valendo? |
 
+6b. **Mapa de presença (8 estados)**: o escritório não tem o tipo de ação por estado, então as frentes mostradas em cada estado são uma **distribuição provisória** (Ceará: todas; SP: empresarial, dados, assessoria; PE: execução, imobiliário; ES: cível, execução; AM: empresarial, cível; MA: família, imobiliário; GO: imobiliário, execução; MG: empresarial, família, dados). Confirmar ou corrigir em `FRENTES` (`src/main.js`) antes de publicar.
+
 ## Marca
 
 6. **Albra**: há licença de webfont? Se não, seguimos com **Cormorant Garamond** (como na apresentação 2026).

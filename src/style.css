@@ -426,6 +426,91 @@ main > section {
 .index__preview img.is-on { opacity: 1; }
 @media not ((hover: hover) and (pointer: fine)) { .index__preview { display: none; } }
 
+/* ---------- 3b. Presença nacional (mapa) ---------- */
+
+.presenca {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 6vw, 6rem); align-items: center;
+}
+.presenca .lead { max-width: 40ch; }
+
+.ufs {
+  list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem;
+  border-top: 1px solid var(--linha);
+}
+.ufs li { border-bottom: 1px solid var(--linha); }
+.uf {
+  width: 100%; display: flex; align-items: baseline; gap: 1rem;
+  background: none; border: 0; padding: 1rem 0; cursor: pointer; text-align: left;
+  color: var(--nevoa-70); transition: color .3s linear;
+}
+.uf__n { font-size: .75rem; font-weight: 500; letter-spacing: .14em; flex: none; width: 1.6rem; }
+.uf__nome {
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.35rem, 1.8vw, 1.7rem); line-height: 1.1;
+  transition: transform .6s var(--ease-out);
+}
+.uf__nome small {
+  font-family: var(--font-text); font-size: .6875rem; font-weight: 400; letter-spacing: .14em;
+  text-transform: uppercase; vertical-align: .3em; margin-left: .35rem; color: var(--nevoa-70);
+}
+.uf.is-on { color: var(--nevoa); }
+.uf.is-on .uf__nome { transform: translateX(.5rem); }
+
+.mapa { position: relative; }
+.mapa__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mapa__ufs path { fill: rgb(228 236 231 / .035); stroke: var(--linha-forte); stroke-width: .6; stroke-linejoin: round; }
+.mapa__ativos path {
+  fill: var(--verde); stroke: var(--nevoa-45); stroke-width: .8; stroke-linejoin: round;
+  cursor: pointer; transition: fill .45s var(--ease-out);
+}
+.mapa__ativos path.is-on { fill: #2a6a4f; stroke: var(--nevoa); }
+.mapa__rotas path {
+  fill: none; stroke: var(--nevoa-45); stroke-width: .9; stroke-dasharray: 1.5 4; stroke-linecap: round;
+  transition: stroke .3s linear;
+}
+.mapa__rotas path.is-on { stroke: var(--nevoa); }
+.pin { cursor: pointer; }
+.pin circle {
+  fill: var(--verde-noite); stroke: var(--nevoa); stroke-width: 1;
+  transform-box: fill-box; transform-origin: center; scale: var(--pin, 1);
+  transition: scale .5s var(--ease-out), fill .3s linear;
+}
+.pin text {
+  transform-box: fill-box; transform-origin: center; scale: var(--pin, 1);
+  fill: var(--nevoa); font-family: var(--font-text); font-size: 9.5px; font-weight: 500; letter-spacing: .04em;
+  text-anchor: middle; pointer-events: none; transition: fill .3s linear;
+}
+.pin.is-on circle { fill: var(--nevoa); scale: calc(var(--pin, 1) * 1.2); }
+.pin.is-on text { fill: var(--verde-noite); }
+.mapa__sede circle { fill: var(--nevoa); }
+.mapa__sede .mapa__pulso { fill: none; stroke: var(--nevoa); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulso 2.4s var(--ease-out) infinite; }
+@keyframes pulso { from { scale: 1; opacity: .9; } to { scale: 4; opacity: 0; } }
+
+/* frentes do estado em destaque: no canto vazio do mapa (sudoeste) */
+.mapa__info {
+  position: absolute; left: 0; bottom: 4%;
+  max-width: 15rem; padding-left: 1.1rem; border-left: 1px solid var(--nevoa-45);
+}
+.mapa__uf { margin: 0 0 .6rem; font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.mapa__areas { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.mapa__areas li { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; color: var(--nevoa-70); }
+
+@media (max-width: 900px) {
+  .presenca { grid-template-columns: 1fr; row-gap: 2rem; }
+  .presenca .lead { margin-top: 0; }
+  .mapa { order: -1; }
+  .presenca__text { display: contents; }
+  .presenca .title, .presenca .lead { order: -2; }
+  .mapa__info { position: static; margin-top: 1.5rem; max-width: none; }
+}
+@media (max-width: 600px) {
+  .mapa__svg { --pin: 1.5; }   /* números legíveis no mapa pequeno */
+}
+@media (max-width: 420px) {
+  .ufs { grid-template-columns: 1fr; }
+}
+
 /* ---------- 4. Projetos ---------- */
 
 .project {

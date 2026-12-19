@@ -13,6 +13,7 @@ import Lenis from 'lenis';
 
 import logoHorizontal from './assets/logo-horizontal.svg?raw';
 import logoMonograma from './assets/logo-monograma.svg?raw';
+import mapaSvg from './assets/mapa-brasil.svg?raw';
 import iPlus from '@phosphor-icons/core/assets/light/plus-light.svg?raw';
 import iArrow from '@phosphor-icons/core/assets/light/arrow-up-right-light.svg?raw';
 import iPhone from '@phosphor-icons/core/assets/light/phone-light.svg?raw';
@@ -177,6 +178,67 @@ if (finePointer && !reduce) {
     const row = e.target.closest('.index__row');
     if (row) show(row.dataset.img);
   });
+}
+
+/* ---------- Presença nacional: mapa ---------- */
+// Frentes por estado: distribuição PROVISÓRIA, a confirmar com o escritório (docs/PENDENCIAS.md)
+const FRENTES = {
+  CE: { nome: 'Ceará · Sede', areas: ['Todas as frentes do escritório'] },
+  SP: { nome: 'São Paulo', areas: ['Direito Empresarial', 'Proteção de Dados', 'Assessoria Contínua'] },
+  PE: { nome: 'Pernambuco', areas: ['Execução de Dívidas', 'Direito Imobiliário'] },
+  ES: { nome: 'Espírito Santo', areas: ['Direito Cível', 'Execução de Dívidas'] },
+  AM: { nome: 'Amazonas', areas: ['Direito Empresarial', 'Direito Cível'] },
+  MA: { nome: 'Maranhão', areas: ['Família e Sucessões', 'Direito Imobiliário'] },
+  GO: { nome: 'Goiás', areas: ['Direito Imobiliário', 'Execução de Dívidas'] },
+  MG: { nome: 'Minas Gerais', areas: ['Direito Empresarial', 'Família e Sucessões', 'Proteção de Dados'] },
+};
+const mapa = document.querySelector('[data-mapa]');
+if (mapa) {
+  const fig = mapa.querySelector('[data-mapa-svg]');
+  fig.innerHTML = mapaSvg;
+  const nomeEl = mapa.querySelector('[data-mapa-nome]');
+  const areasEl = mapa.querySelector('[data-mapa-areas]');
+  const botoes = [...mapa.querySelectorAll('.uf')];
+  let fixo = 'CE';   // estado escolhido (clique/teclado)
+  let atual = null;  // estado em destaque agora (inclui o hover)
+
+  const destacar = (uf) => {
+    if (uf === atual) return;
+    atual = uf;
+    mapa.querySelectorAll('svg [data-uf]').forEach((el) => el.classList.toggle('is-on', el.dataset.uf === uf));
+    botoes.forEach((b) => b.classList.toggle('is-on', b.dataset.uf === uf));
+    const f = FRENTES[uf];
+    nomeEl.textContent = f.nome;
+    areasEl.innerHTML = f.areas.map((a) => `<li>${a}</li>`).join('');
+    if (!reduce) gsap.fromTo(areasEl.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: EASE, overwrite: true });
+  };
+  const fixar = (uf) => {
+    fixo = uf;
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.uf === uf)));
+    destacar(uf);
+  };
+
+  botoes.forEach((b) => {
+    b.addEventListener('click', () => fixar(b.dataset.uf));
+    b.addEventListener('pointerenter', () => destacar(b.dataset.uf));
+    b.addEventListener('focus', () => destacar(b.dataset.uf));
+    b.addEventListener('blur', () => destacar(fixo));
+  });
+  mapa.querySelector('.ufs').addEventListener('pointerleave', () => destacar(fixo));
+
+  // no mapa: passar o mouse ou tocar num estado ativo
+  const svg = fig.querySelector('svg');
+  svg.addEventListener('pointerover', (e) => {
+    const uf = e.target.closest('[data-uf]')?.dataset.uf;
+    if (uf) destacar(uf);
+  });
+  svg.addEventListener('pointerleave', () => destacar(fixo));
+  svg.addEventListener('click', (e) => {
+    const uf = e.target.closest('[data-uf]')?.dataset.uf;
+    if (uf) fixar(uf);
+  });
+
+  destacar('CE');
 }
 
 /* ---------- Botões magnéticos ---------- */
@@ -358,6 +420,19 @@ function initMotion() {
       marquee.addEventListener('pointerenter', () => gsap.to(loop, { timeScale: 0.15 * dir, duration: 0.6, overwrite: true }));
       marquee.addEventListener('pointerleave', () => gsap.to(loop, { timeScale: dir, duration: 0.8, overwrite: true }));
     }
+  }
+
+  // Mapa: os estados acendem em sequência, as rotas saem de Fortaleza e os números pousam
+  const mapaSvgEl = document.querySelector('[data-mapa] svg');
+  if (mapaSvgEl) {
+    const ordem = ['CE', 'SP', 'PE', 'ES', 'AM', 'MA', 'GO', 'MG'];
+    const sel = (grupo) => ordem.map((uf) => mapaSvgEl.querySelector(`${grupo} [data-uf="${uf}"]`)).filter(Boolean);
+    gsap.timeline({ scrollTrigger: { trigger: mapaSvgEl, start: 'top 75%', once: true }, defaults: { ease: EASE } })
+      .from(mapaSvgEl.querySelector('.mapa__ufs'), { opacity: 0, scale: 0.96, transformOrigin: '50% 50%', duration: 1.4 })
+      .from(mapaSvgEl.querySelector('.mapa__sede'), { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.8 }, '<0.3')
+      .from(sel('.mapa__ativos'), { opacity: 0, duration: 0.9, stagger: 0.09 }, '<0.1')
+      .from(sel('.mapa__rotas'), { opacity: 0, duration: 0.9, stagger: 0.09 }, '<0.15')
+      .from(sel('.mapa__pins').map((p) => p.firstElementChild), { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.8, stagger: 0.09, ease: 'back.out(2)' }, '<0.1');
   }
 
   // Encerramento: a paisagem se abre como uma janela ao chegar

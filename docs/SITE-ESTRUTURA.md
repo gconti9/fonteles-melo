@@ -17,6 +17,7 @@
 | 1 | **Hero** | `#inicio` | vídeo de fundo em tela cheia (Lucas no podcast) no verde da marca, sob véu escuro; título em 2 linhas | "Todo problema é uma oportunidade." (missão da apresentação 2026) |
 | 2 | **Manifesto** | `#manifesto` | texto-manifesto centralizado em serifa grande que "acende" palavra por palavra no scroll + 3 valores | apresentação 2026: origem, propósito, valores |
 | 3 | **Atuações** | `#atuacao` | índice editorial: 7 linhas grandes; no desktop, a foto da área segue o cursor; no mobile, acordeão | 7 áreas da apresentação 2026 |
+| 3b | **Presença nacional** | `#presenca` | mapa do Brasil em SVG (escuro): 8 estados em verde, números, rotas pontilhadas saindo de Fortaleza; lista dos estados ao lado; passar o mouse ou tocar mostra as frentes daquele estado | Apresentação 2026 (8 estados); frentes por estado **provisórias** |
 | 4 | **Projetos e clientes** | `#projetos` | destaque do projeto LGPD Explica + faixa contínua (marquee) com os setores atendidos | apresentação 2026 + notícia LGPD Explica |
 | 5 | **Processo de atendimento** | `#processo` | rolagem horizontal fixada (desktop) com 5 etapas; vertical no mobile | escrito para o site, a validar com o Lucas |
 | 6 | **Sócios** | `#socios` | dois retratos emoldurados (passe-partout) em alturas desencontradas, com parallax e revelação de cor | sócios do site atual |
@@ -98,6 +99,7 @@ Contraste: `#E4ECE7` sobre `#061F16` ≈ 14:1; `#003B28` sobre `#FAFBF9` ≈ 12:
 | Foto e moldura em planos diferentes | hero (só mouse) | profundidade |
 | Faixa de setores que acelera com a rolagem | projetos | responde ao gesto do usuário |
 | Linha de progresso | processo (desktop) | mostra em que etapa a pessoa está |
+| Estados acendem em sequência, rotas saem de Fortaleza, números pousam | presença (mapa) | mostra o alcance a partir da sede |
 | Paisagem que se abre como janela | encerramento | fecha a página com amplitude |
 | Menu com View Transitions API | menu mobile (navegadores compatíveis) | troca de cena nativa |
 | Linhas do título subindo por trás de máscara | hero, títulos de seção | hierarquia, ritmo editorial |
@@ -133,3 +135,9 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 - Subtítulo do hero e as 5 etapas do processo de atendimento (promessas de presença: conversa com sócio, atualização a cada movimentação).
 - Texto do destaque "LGPD Explica" (confirmar se o projeto é do escritório).
 - Imagens das áreas de atuação ainda são as de banco do site atual: trocar por fotos próprias.
+
+## Mapa de presença
+
+- `src/assets/mapa-brasil.svg`: gerado a partir do GeoJSON dos estados (click_that_hood, dados IBGE), simplificado com mapshaper (4%) e projetado em Mercator com d3-geo. Camadas: `mapa__ufs` (todos os estados), `mapa__ativos` (os 8 estados, com `data-uf`), `mapa__rotas` (curvas de Fortaleza a cada estado), `mapa__pins` (números) e `mapa__sede`.
+- Gerar de novo: comandos no topo de `scripts/gerar-mapa.mjs`.
+- Frentes por estado ficam em `FRENTES`, em `src/main.js`. Para mudar a lista de estados, mudar `order` no script, os botões em `index.html` e `FRENTES`.

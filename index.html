@@ -55,6 +55,7 @@
     <a class="nav__logo" href="#inicio" aria-label="Fonteles &amp; Melo, início" data-logo="horizontal"></a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#atuacao">Atuação</a>
+      <a href="#presenca">Presença</a>
       <a href="#processo">Processo</a>
       <a href="#socios">Sócios</a>
       <a href="#conteudo">Conteúdo</a>
@@ -68,6 +69,7 @@
   <div class="menu" id="menu" data-menu hidden>
     <nav aria-label="Menu">
       <a href="#atuacao">Atuação</a>
+      <a href="#presenca">Presença</a>
       <a href="#processo">Processo</a>
       <a href="#socios">Sócios</a>
       <a href="#conteudo">Conteúdo</a>
@@ -169,6 +171,36 @@
         </li>
       </ul>
       <div class="index__preview" aria-hidden="true" data-preview></div>
+    </section>
+
+    <!-- 3b. PRESENÇA NACIONAL (mapa) -->
+    <section class="presenca" id="presenca" data-mapa>
+      <div class="presenca__text">
+        <h2 class="title" data-lines>De Fortaleza para <em>oito estados.</em></h2>
+        <p class="lead" data-fade>A sede fica no Ceará; os casos acompanham os clientes. Hoje atuamos em processos e assessorias em oito estados brasileiros.</p>
+
+        <ol class="ufs" data-fade>
+          <li><button class="uf" type="button" data-uf="CE" aria-pressed="true"><span class="uf__n">01</span><span class="uf__nome">Ceará <small>Sede</small></span></button></li>
+          <li><button class="uf" type="button" data-uf="SP" aria-pressed="false"><span class="uf__n">02</span><span class="uf__nome">São Paulo</span></button></li>
+          <li><button class="uf" type="button" data-uf="PE" aria-pressed="false"><span class="uf__n">03</span><span class="uf__nome">Pernambuco</span></button></li>
+          <li><button class="uf" type="button" data-uf="ES" aria-pressed="false"><span class="uf__n">04</span><span class="uf__nome">Espírito Santo</span></button></li>
+          <li><button class="uf" type="button" data-uf="AM" aria-pressed="false"><span class="uf__n">05</span><span class="uf__nome">Amazonas</span></button></li>
+          <li><button class="uf" type="button" data-uf="MA" aria-pressed="false"><span class="uf__n">06</span><span class="uf__nome">Maranhão</span></button></li>
+          <li><button class="uf" type="button" data-uf="GO" aria-pressed="false"><span class="uf__n">07</span><span class="uf__nome">Goiás</span></button></li>
+          <li><button class="uf" type="button" data-uf="MG" aria-pressed="false"><span class="uf__n">08</span><span class="uf__nome">Minas Gerais</span></button></li>
+        </ol>
+      </div>
+
+      <div class="mapa">
+        <div class="mapa__fig" data-mapa-svg></div>
+        <!-- frentes por estado: distribuição provisória (ver docs/PENDENCIAS.md) -->
+        <div class="mapa__info" aria-live="polite" data-mapa-info>
+          <p class="mapa__uf" data-mapa-nome>Ceará · Sede</p>
+          <ul class="mapa__areas" data-mapa-areas>
+            <li>Todas as frentes do escritório</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- 4. PROJETOS E CLIENTES -->

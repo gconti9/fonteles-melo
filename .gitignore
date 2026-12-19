@@ -5,3 +5,5 @@ node_modules/
 .env.*
 dist/
 .claude/settings.local.json
+/scripts/*.geojson
+/scripts/estados-simp.json
