@@ -150,6 +150,15 @@ Escritos para o site a partir da apresentação 2026 (não existem no site atual
 
 ## Páginas internas
 
-- `politica-de-privacidade/index.html` → `/politica-de-privacidade/`. Usa `src/pagina.js` (fontes, estilo, logos, ícones e menu, sem rolagem suave nem animações) e as classes `.legal*` de `src/style.css`. O rodapé é uma cópia do da home: ao mudar um, mudar o outro.
-- `vite.config.js` lista cada HTML como entrada do build. Página nova = nova entrada ali.
+- `politica-de-privacidade/index.html` → `/politica-de-privacidade/`. Usa `src/pagina.js` (fontes, estilo, logos, ícones e menu, sem rolagem suave nem animações) e as classes `.legal*` de `src/style.css`.
+- **Partes compartilhadas:** cabeçalho, menu e rodapé das páginas internas ficam em `src/parciais/topo.html` e `src/parciais/rodape.html`. No HTML, `<!--#parcial topo-->` e `<!--#parcial rodape-->` são trocados pelo conteúdo no build (plugin em `vite.config.js`), e o link da página atual recebe `aria-current="page"`. A home ainda tem o rodapé próprio, igual ao parcial: ao mudar um, mudar o outro.
+- `vite.config.js` lista cada HTML como entrada do build; as páginas em `atuacao/*/` entram sozinhas.
 - `mark.confirmar` destaca em amarelo o que falta confirmar num rascunho; não deve ir ao ar.
+
+## Páginas de área de atuação
+
+- 7 páginas em `/atuacao/<área>/`: `direito-civel`, `familia-e-sucessoes`, `direito-empresarial`, `direito-imobiliario`, `execucao-de-dividas`, `assessoria-juridica-continua`, `protecao-de-dados`.
+- **Não editar o HTML delas.** Os textos ficam em `scripts/areas-dados.mjs` e as páginas são geradas por `node scripts/gerar-areas.mjs`. O modelo (estrutura e seções) está no próprio gerador; os estilos são as classes `.area-*` de `src/style.css`.
+- Seções: abertura com foto e botões (diagnóstico e WhatsApp com mensagem da área), "Como atuamos", "O que fazemos", bloco extra opcional (método da Assessoria Contínua), "Presentes em cada etapa" e "Quem cuida do seu caso" (mesmos textos da home), chamada final e links para as outras áreas.
+- Na home, cada área do acordeão tem o link "Conhecer a área". Fechada, a descrição fica `inert`, para o link não receber foco escondido.
+- Estão com `noindex` até o lançamento; os textos aguardam aprovação dos sócios (`docs/PENDENCIAS.md`).

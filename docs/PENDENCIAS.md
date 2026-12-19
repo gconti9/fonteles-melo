@@ -68,9 +68,20 @@ Antes de publicar: responder os itens acima, retirar todos os `<mark class="conf
 ## SEO e domínio (ver `docs/SEO-E-MIGRACAO.md`)
 
 33. Escolher entre migrar **em uma etapa** (site novo e domínio `fontelesemelo.adv.br` juntos) ou **em duas** (site novo no `.com.br` primeiro).
-34. Decidir o destino das 5 páginas de área e das 6 notícias do site antigo (criar páginas no site novo ou redirecionar). Inventário completo pelo sitemap do Yoast e pelo Search Console.
-35. Onde está o DNS do `fontelesemeloadv.com.br` e quais são os registros de e-mail (MX/SPF/DKIM/DMARC), para não derrubar o e-mail na virada.
+34. Destino das páginas antigas: as 5 de área já têm página equivalente em `/atuacao/` (seção 7.2 do relatório). Falta decidir as 6 notícias e completar o inventário pelo sitemap do Yoast e pelo Search Console.
+35. O e-mail `contato@fontelesemeloadv.com.br` é Google Workspace (informado em 19/12/2026): na virada, manter os registros MX e TXT do `.com.br` intactos. Falta um print da zona DNS atual do `.com.br` para confirmar onde está e quais são os registros.
 36. `fonteles-melo.vercel.app` está público e sem `canonical`: resolver no lançamento.
-37. Logo em PNG para gerar o favicon 48×48, o `apple-touch-icon` 180×180 e a imagem de compartilhamento 1200×630.
+37. Logo em PNG para gerar o favicon 48×48 e o `apple-touch-icon` 180×180. A imagem de compartilhamento 1200×630 já foi feita e publicada em 19/12/2026 (`scripts/gerar-cartao.mjs`).
 38. **Botão de pausa** para o vídeo do topo e a faixa de setores (WCAG 2.2.2). Decidir o visual; ver `docs/SEO-E-MIGRACAO.md`, seção 3.3.
 39. Validar no **Opera** e com **leitor de tela** as correções da segunda rodada (seção 3.2 do relatório). Em 19/12/2026 o usuário testou Atuações no Opera sobre o build `eefa476`, anterior a essas correções: 2 das 7 linhas, com mouse e teclado, OK.
+
+## Páginas de área de atuação (rascunho em `/atuacao/`)
+
+Textos em `scripts/areas-dados.mjs`, reescritos a partir do site antigo e da Apresentação 2026, sem dados novos.
+
+40. **Aprovação dos sócios** dos textos das 7 páginas (tom, escopo e o que o escritório de fato faz em cada área). Imobiliário, Assessoria Contínua e Proteção de Dados são novas: só há a base da apresentação.
+41. **Direito Imobiliário**: o texto de investidores e proteção patrimonial veio da antiga página de Assessoria Empresarial. Confirmar se fica nesta área.
+42. **Proteção de Dados**: as descrições dos 6 serviços detalham os nomes da apresentação. Conferir.
+43. **Assessoria Contínua**: o método tem só os nomes das 5 etapas. Se quiserem, uma frase para cada.
+44. **Responsável por área**: hoje as páginas mostram os dois sócios. Se cada área tiver um responsável, indicar.
+45. Retirar o `noindex` das 7 páginas no lançamento (item 19 vale também aqui: fotos ainda de banco de imagens).

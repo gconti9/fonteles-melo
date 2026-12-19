@@ -154,11 +154,11 @@ Levantadas em 18/12/2026 (`docs/conteudo/`). Antes de migrar, completar com o si
 | `/` | `/` |
 | `/politica-de-privacidade/` | `/politica-de-privacidade/` |
 | `/politica-de-cookies/` (hoje 404) | `/politica-de-privacidade/` |
-| `/acoes-indenizatorias/` | página nova de Direito Cível, ou `/` |
-| `/direitos-de-familia-e-sucessao/` | página nova de Família e Sucessões, ou `/` |
-| `/assessoria-empresarial/` | página nova de Direito Empresarial, ou `/` |
-| `/cobranca-judicial-de-dividas/` | página nova de Execução de Dívidas, ou `/` |
-| `/atuacao-juridica-para-condominios/` | página nova de Execução de Dívidas (condomínios), ou `/` |
+| `/acoes-indenizatorias/` | `/atuacao/direito-civel/` (rascunho pronto) |
+| `/direitos-de-familia-e-sucessao/` | `/atuacao/familia-e-sucessoes/` (rascunho pronto) |
+| `/assessoria-empresarial/` | `/atuacao/direito-empresarial/` (rascunho pronto) |
+| `/cobranca-judicial-de-dividas/` | `/atuacao/execucao-de-dividas/` (rascunho pronto) |
+| `/atuacao-juridica-para-condominios/` | `/atuacao/execucao-de-dividas/` (rascunho pronto; tem o item Condomínios) |
 | `/holding-e-offshore-no-planejamento-sucessorio-como-proteger-o-patrimonio-e-evitar-conflitos-familiares/` | mesmo caminho no site novo (post migrado) |
 | `/lgpd-explica-educacao-privacidade-e-protecao-de-dados-pessoais-no-brasil/` | mesmo caminho (post migrado) |
 | `/meios-e-procedimentos-de-cobrancas-a-condominos-inadimplentes/` | mesmo caminho (post migrado) |
@@ -215,7 +215,8 @@ Sitemap: https://fontelesemelo.adv.br/sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fontelesemelo.adv.br/</loc></url>
   <url><loc>https://fontelesemelo.adv.br/politica-de-privacidade/</loc></url>
-  <!-- + páginas de área e posts migrados -->
+  <url><loc>https://fontelesemelo.adv.br/atuacao/direito-civel/</loc></url>
+  <!-- + as outras 6 páginas de área e os posts migrados -->
 </urlset>
 ```
 

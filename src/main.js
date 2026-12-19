@@ -136,10 +136,11 @@ ScrollTrigger.addEventListener('refresh', () => nav.classList.toggle('is-solid',
 
 const index = document.querySelector('[data-index]');
 const rows = [...index.querySelectorAll('.index__row')];
-// cada linha controla o seu texto; fechado, o texto sai da leitura (sem JS, tudo fica aberto)
+// cada linha controla o seu texto; fechado, o texto sai da leitura e o link "Conhecer a área"
+// sai da ordem do Tab (inert). Sem JS, tudo fica aberto.
 const setAberto = (row, aberto) => {
   row.setAttribute('aria-expanded', String(aberto));
-  row.nextElementSibling.setAttribute('aria-hidden', String(!aberto));
+  row.nextElementSibling.inert = !aberto;
 };
 rows.forEach((row, i) => {
   const body = row.nextElementSibling;
