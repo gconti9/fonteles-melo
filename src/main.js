@@ -25,7 +25,7 @@ import iLinkedin from '@phosphor-icons/core/assets/light/linkedin-logo-light.svg
 window.__fm = true;
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const WHATSAPP = '5585989261545'; // a confirmar (ver docs/PENDENCIAS.md)
+const WHATSAPP = '558530222191'; // (85) 3022-2191, confirmado em 19/12/2026
 const html = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
